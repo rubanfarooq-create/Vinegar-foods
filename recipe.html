@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe of the Month | Vinegar Food | JADONS Ltd</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-bright: #FFD700;
+            --dark: #050505;
+            --dark-glass: rgba(5, 5, 5, 0.85);
+            --text: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body.light-mode {
+            --dark: #f9f9f9;
+            --dark-glass: rgba(255, 255, 255, 0.9);
+            --text: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--dark); color: var(--text); overflow-x: hidden; transition: background 0.5s; }
+        h1, h2, h3, h4 { font-family: 'Cinzel', serif; }
+
+        /* --- PRELOADER --- */
+        #preloader { position: fixed; inset: 0; background: #000; z-index: 10000; display: flex; justify-content: center; align-items: center; }
+        .loader-logo { font-family: 'Cinzel'; color: var(--gold); font-size: 2rem; letter-spacing: 10px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 5000;
+            padding: 30px 6%; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition); background: var(--dark-glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+        }
+        nav.scrolled { padding: 15px 6%; }
+
+        .logo-text { font-family: 'Cinzel'; font-size: 1.8rem; color: var(--gold); text-decoration: none; font-weight: 700; line-height: 0.9; display: flex; flex-direction: column; }
+        .logo-text span { font-family: 'Montserrat'; font-size: 0.55rem; letter-spacing: 5px; color: var(--text); margin-top: 5px; }
+
+        .nav-right { display: flex; align-items: center; gap: 40px; }
+        .nav-links { display: flex; gap: 35px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 2px; transition: 0.3s; position: relative; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- SIDEBAR --- */
+        .sidebar { position: fixed; top: 0; right: -400px; width: 400px; height: 100%; background: var(--dark); border-left: 1px solid var(--gold); z-index: 6001; padding: 60px 40px; transition: 0.6s cubic-bezier(0.77,0.2,0.05,1.0); overflow-y: auto; }
+        .sidebar.active { right: 0; }
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); visibility: hidden; opacity: 0; z-index: 6000; backdrop-filter: blur(5px); }
+        .sidebar-overlay.active { visibility: visible; opacity: 1; }
+
+        /* --- RECIPE HERO --- */
+        .recipe-hero {
+            position: relative; height: 70vh; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; overflow: hidden; margin-top: 85px;
+        }
+        #hero-video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; z-index: -1; transform: translate(-50%, -50%); object-fit: cover; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.4), var(--dark)); }
+        .recipe-badge { background: var(--gold); color: #000; padding: 8px 25px; font-weight: 800; font-size: 0.7rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 3px; z-index: 2; }
+        .recipe-hero h1 { font-size: clamp(2.5rem, 8vw, 4rem); z-index: 2; color: #fff; }
+
+        /* --- CONTENT GRID --- */
+        .recipe-container { max-width: 1200px; margin: 0 auto; padding: 80px 5%; display: grid; grid-template-columns: 350px 1fr; gap: 60px; }
+
+        .ingredients-box { background: rgba(212, 175, 55, 0.03); border: 1px solid rgba(212, 175, 55, 0.1); padding: 35px; border-radius: 15px; height: fit-content; position: sticky; top: 120px; }
+        .ingredients-box h3 { color: var(--gold); margin-bottom: 25px; font-size: 1.4rem; }
+        .ingredients-box li { margin-bottom: 15px; font-size: 0.95rem; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; list-style: none; }
+        .qty { color: var(--gold); font-weight: 700; }
+
+        .method-box h2 { color: var(--gold); margin-bottom: 40px; font-size: 2rem; }
+        .step { margin-bottom: 40px; padding-left: 70px; position: relative; }
+        .step-number { position: absolute; left: 0; top: 0; width: 45px; height: 45px; border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Cinzel'; font-weight: 700; border-radius: 50%; }
+        .step h4 { color: var(--gold-bright); margin-bottom: 10px; font-size: 1.1rem; }
+        .step p { color: #888; font-size: 1rem; line-height: 1.8; }
+
+        .chef-tip { background: rgba(212, 175, 55, 0.05); border-left: 4px solid var(--gold); padding: 30px; margin: 50px 0; font-style: italic; border-radius: 0 15px 15px 0; }
+        
+        .btn-print { background: var(--gold); border: none; color: #000; padding: 15px 40px; cursor: pointer; font-family: 'Cinzel'; font-weight: 900; letter-spacing: 2px; transition: 0.4s; border-radius: 50px; text-decoration: none; display: inline-block; }
+        .btn-print:hover { background: #fff; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+        /* --- FOOTER --- */
+        footer { background: #000; padding: 100px 8% 40px; border-top: 1px solid rgba(212, 175, 55, 0.3); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 60px; }
+        .footer-col h4 { color: var(--gold); font-family: 'Cinzel'; margin-bottom: 30px; letter-spacing: 2px; }
+        .footer-col ul { list-style: none; }
+        .footer-col a { color: #666; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--gold); padding-left: 10px; }
+
+        @media (max-width: 992px) {
+            .recipe-container { grid-template-columns: 1fr; }
+            .ingredients-box { position: static; }
+        }
+         .book-btn {
+            padding: 10px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 2px; transition: 0.4s;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+    </style>
+</head>
+<body id="recipe-content">
+
+    <div id="preloader"><div class="loader-logo">VINEGAR FOOD</div></div>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo-text">VinegarFood<span>JADONS LTD</span></a>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="meals.html">Menu</a></li>
+                <li><a href="recipe.html" style="color: var(--gold);">Recipe</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div style="cursor: pointer; color: var(--gold); font-size: 1.6rem; margin-left: 20px;" onclick="toggleSidebar()"><i class="fas fa-bars-staggered"></i></div>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <h2 style="font-family: 'Cinzel'; color: var(--gold); margin-bottom: 40px;">Experience</h2>
+        <ul style="list-style: none;">
+            <li style="margin-bottom: 25px;"><a href="index.html" style="text-decoration: none; color: white; font-family: 'Cinzel'; font-size: 1.4rem;">Home</a></li>
+            <li style="margin-bottom: 25px;"><a href="meals.html" style="text-decoration: none; color: white; font-family: 'Cinzel'; font-size: 1.4rem;">Menu</a></li>
+        </ul>
+        <div style="margin-top: 40px; display: flex; align-items: center; gap: 15px;">
+            <p style="font-size: 0.7rem; font-weight: 700;">LIGHT MODE</p>
+            <input type="checkbox" id="toggle_checkbox" style="display: none;" onchange="document.body.classList.toggle('light-mode')">
+            <label for="toggle_checkbox" style="width: 55px; height: 28px; border: 1px solid var(--gold); border-radius: 20px; position: relative; cursor: pointer; display: block;">
+                <span id="toggle-circle" style="position: absolute; width: 20px; height: 20px; background: var(--gold); border-radius: 50%; top: 3px; left: 4px; transition: 0.3s;"></span>
+            </label>
+        </div>
+    </div>
+
+    <header class="recipe-hero">
+        <div class="hero-overlay"></div>
+        <video autoplay muted loop playsinline id="hero-video">
+            <source src="pics/Food_Showreel_-_Zaeem_Asad_1080p_870736_cut.mp4" type="video/mp4">
+        </video>
+        <div class="recipe-badge" data-aos="fade-down">Recipe of the Month</div>
+        <h1 data-aos="zoom-out">Special Chicken Karahi</h1>
+        <p style="letter-spacing: 5px; color: var(--gold); text-transform: uppercase; z-index: 2;" data-aos="fade-up">Peshawari Style JADONI Signature</p>
+    </header>
+
+    <div class="recipe-container">
+        <aside data-aos="fade-right">
+            <div class="ingredients-box">
+                <h3>Ingredients</h3>
+                <ul>
+                    <li><span>Fresh chicken</span> <span class="qty">1.0 kg</span></li>
+                    <li><span>Fresh Tomatoes</span> <span class="qty">500g</span></li>
+                    <li><span>Green Chilies</span> <span class="qty">8-10 Nos</span></li>
+                    <li><span>Ginger-Garlic Paste</span> <span class="qty">2 Tbsp</span></li>
+                    <li><span>JADONS Karahi Masala</span> <span class="qty">2 Tbsp</span></li>
+                    <li><span>Pure Animal Fat/Oil</span> <span class="qty">1.5 Cups</span></li>
+                    <li><span>Fresh Ginger</span> <span class="qty">Garnish</span></li>
+                </ul>
+                <button class="btn-print" id="download-btn" style="width: 100%; margin-top: 30px;">
+                    <i class="fas fa-file-pdf"></i> DOWNLOAD PDF
+                </button>
+            </div>
+        </aside>
+
+        <main class="method-box" data-aos="fade-left">
+            <h2>Culinary Steps</h2>
+            <div class="step">
+                <div class="step-number">I</div>
+                <h4>The High Heat Searing</h4>
+                <p>Heat the oil in a Karahi. Add chicken and salt, sear on high flame until golden brown and the edges are crisp.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">II</div>
+                <h4>Aromatic Base</h4>
+                <p>Add ginger-garlic paste and sauté for 2 minutes on high heat to release the essential aromatics.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">III</div>
+                <h4>The Tomato Infusion</h4>
+                <p>Place halved tomatoes over the meat. Steam until soft, then carefully peel off the skin and mash into a rich gravy.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">IV</div>
+                <h4>Final Bhunai</h4>
+                <p>Add JADONS spices and whole chilies. Stir-fry (Bhunai) vigorously until the oil separates (Tari) and the masala coats the chicken.</p>
+            </div>
+
+            <div class="chef-tip">
+                <strong>Chef's Note:</strong> "Real Karahi never uses onions. The sweetness of tomatoes and the high flame provide that authentic smoky Peshawar flavor!"
+            </div>
+        </main>
+    </div>
+
+   <footer>
+        <div class="footer-grid">
+            <div class="footer-col" data-aos="fade-up">
+                <h3 style="font-family: 'Cinzel'; color: var(--gold); font-size: 1.8rem; margin-bottom: 25px;">VINEGAR FOOD</h3>
+                <p>The pinnacle of fine dining experience. JADONS Ltd is committed to delivering a royal atmosphere across all our global destinations.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                <h4>EXPLORE</h4>
+                <ul>
+                    <li><a href="meals.html">The Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="aboutus.html">Our Heritage</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="snack.html">Snacks</a></li>
+                    <li><a href="catering.html">Catering</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                <h4>NEWSLETTER</h4>
+                <div style="position: relative; margin-top: 20px;">
+                    <input type="email" placeholder="YOUR EMAIL" style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: #fff;">
+                    <button class="book-btn" style="width: 100%; margin-top: 15px;">SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 JADONS LTD. POWERED BY EXCELLENCE.</div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+        window.onload = () => { setTimeout(() => { document.getElementById('preloader').style.display = 'none'; }, 1000); };
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('active'); document.getElementById('overlay').classList.toggle('active'); }
+        
+        // PDF Logic
+        document.getElementById('download-btn').onclick = function () {
+            const element = document.getElementById('recipe-content');
+            const btn = this;
+            btn.style.display = 'none';
+            const opt = {
+                margin: 0.5,
+                filename: 'JADONS-Signature-Karahi.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, backgroundColor: '#050505' },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.style.display = 'inline-block';
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Snacks | Vinegar Food | JADONS Ltd</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-dim: #aa8c2c;
+            --dark: #0b0b0b;
+            --card-bg: #151515;
+            --text: #f4f4f4;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--dark); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(11, 11, 11, 0.95);
+            padding: 15px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--gold);
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            backdrop-filter: blur(15px);
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif; color: var(--gold);
+            font-size: 1.4rem; text-decoration: none; text-transform: uppercase;
+            font-weight: 700; line-height: 1;
+        }
+        .logo-text span { display: block; font-size: 0.55rem; letter-spacing: 3px; color: #fff; font-family: 'Montserrat'; margin-top: 4px; }
+
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 0.75rem; text-transform: uppercase; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .cart-wrapper { position: relative; cursor: pointer; text-decoration: none; }
+        #cart-count {
+            position: absolute; top: -10px; right: -12px;
+            background: white; color: black; font-size: 0.65rem; 
+            font-weight: 800; width: 18px; height: 18px;
+            border-radius: 50%; display: flex; align-items: center; 
+            justify-content: center; border: 1px solid var(--gold);
+        }
+
+        /* --- HERO HEADER --- */
+        .hero-header {
+            padding: 180px 5% 80px; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1541529086526-db283c563270?w=1200');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero-header h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: 10px; text-transform: uppercase; }
+
+        /* --- SNACKS GRID --- */
+        .container { padding: 80px 8%; max-width: 1400px; margin: 0 auto; }
+        .snacks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+
+        .snack-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #222; border-radius: 12px;
+            overflow: hidden; transition: var(--transition);
+            position: relative;
+        }
+        .snack-card:hover { transform: translateY(-12px); border-color: var(--gold); background: rgba(255, 255, 255, 0.05); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+        .image-container { width: 100%; height: 260px; overflow: hidden; }
+        .snack-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .snack-card:hover .snack-img { transform: scale(1.1); }
+
+        .snack-info { padding: 30px; text-align: center; }
+        .snack-info h3 { font-family: 'Cinzel'; color: var(--gold); font-size: 1.4rem; margin-bottom: 12px; }
+        .snack-info p { font-size: 0.85rem; color: #999; margin-bottom: 25px; min-height: 45px; }
+        
+        .price-row { border-top: 1px solid #222; padding-top: 20px; margin-bottom: 20px; }
+        .price { font-size: 1.4rem; font-weight: 700; color: #fff; font-family: 'Cinzel'; }
+
+        .btn-order {
+            background: transparent; border: 1px solid var(--gold); color: var(--gold);
+            padding: 12px 35px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; transition: 0.4s; border-radius: 50px; cursor: pointer; width: 100%;
+        }
+        .btn-order:hover { background: var(--gold); color: #000; box-shadow: 0 0 15px var(--gold); }
+
+        /* --- POPUP STYLES --- */
+        .gold-popup { background: #0b0b0b !important; border: 1px solid var(--gold) !important; border-radius: 20px !important; }
+        .gold-title { color: var(--gold) !important; font-family: 'Cinzel', serif; }
+        .gold-content { color: #aaa !important; }
+        .gold-confirm-btn { background: var(--gold) !important; color: black !important; font-weight: 700; border-radius: 50px !important; padding: 10px 25px !important; margin: 10px; border: none; cursor: pointer; text-transform: uppercase; }
+        .gold-cancel-btn { background: transparent !important; color: var(--gold) !important; border: 1px solid var(--gold) !important; border-radius: 50px !important; padding: 10px 25px !important; margin: 10px; cursor: pointer; }
+
+        /* --- FOOTER (Added CSS) --- */
+        footer { background: #050505; padding: 80px 8% 40px; border-top: 1px solid var(--gold); color: white; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: left; }
+        .footer-col h4 { color: var(--gold); font-family: 'Cinzel'; margin-bottom: 20px; letter-spacing: 2px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #888; text-decoration: none; font-size: 0.85rem; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--gold); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { color: var(--gold); font-size: 1.2rem; transition: 0.3s; }
+        .social-links a:hover { transform: translateY(-5px); color: #fff; }
+        .footer-bottom { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #222; color: #555; font-size: 0.8rem; }
+        
+        .book-btn {
+            padding: 10px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 2px; transition: 0.4s; border-radius: 50px;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo-text">
+        VinegarFood
+        <span>JADONS LTD</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="meals.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div style="display: flex; align-items: center; gap: 30px;">
+        <a href="add to cart.html" class="cart-wrapper">
+            <i class="fas fa-shopping-bag" style="color: var(--gold); font-size: 1.4rem;"></i>
+            <span id="cart-count">0</span>
+        </a>
+        <a href="booking.html" class="book-btn">BOOK NOW</a>
+    </div>
+</nav>
+
+<header class="hero-header">
+    <h1>Quick Snacks</h1>
+    <p>Artisan Bites for the Modern Palate</p>
+</header>
+
+<div class="container">
+    <div class="snacks-grid">
+        
+        <div class="snack-card">
+            <div class="image-container">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQBVbXBssGOWiLo002EUUNLre3kLwFL31BsRxa-EVTmabNhChLa9xZjAArvF_6P" class="snack-img" alt="Truffle Fries">
+            </div>
+            <div class="snack-info">
+                <h3>Truffle Fries</h3>
+                <p>Triple-cooked hand-cut potatoes, infused with black truffle oil and sea salt.</p>
+                <div class="price-row">
+                    <span class="price">PKR 1,100</span>
+                </div>
+                <button class="btn-order" onclick="addToTray('Truffle Fries', 1100, 'Hand-cut truffle fries')">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="snack-card">
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600" class="snack-img" alt="Dynamite Prawns">
+            </div>
+            <div class="snack-info">
+                <h3>Dynamite Prawns</h3>
+                <p>Crispy tempura prawns glazed in our signature spicy-sweet 'Jadoni' sauce.</p>
+                <div class="price-row">
+                    <span class="price">PKR 1,850</span>
+                </div>
+                <button class="btn-order" onclick="addToTray('Dynamite Prawns', 1850, 'Spicy tempura prawns')">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="snack-card">
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600" class="snack-img" alt="Cheesy Nachos">
+            </div>
+            <div class="snack-info">
+                <h3>Jadoni Nachos</h3>
+                <p>Corn tortillas layered with aged cheddar, fire-roasted salsa, and cream.</p>
+                <div class="price-row">
+                    <span class="price">PKR 1,250</span>
+                </div>
+                <button class="btn-order" onclick="addToTray('Jadoni Nachos', 1250, 'Cheesy corn nachos')">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3 style="font-family: 'Cinzel'; color: var(--gold); font-size: 1.5rem; margin-bottom: 20px;">VINEGAR FOOD</h3>
+            <p style="font-size: 0.85rem; color: #666;">The pinnacle of fine dining experience. JADONS Ltd is committed to delivering excellence.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>EXPLORE</h4>
+            <ul>
+                <li><a href="meals.html">The Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="aboutus.html">Our Heritage</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>SERVICES</h4>
+            <ul>
+                <li><a href="snack.html">Snacks</a></li>
+                <li><a href="catering.html">Catering</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>NEWSLETTER</h4>
+            <input type="email" placeholder="YOUR EMAIL" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: #fff; margin-bottom: 10px; border-radius: 5px;">
+            <button class="book-btn" style="width: 100%;">SUBSCRIBE</button>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 JADONS LTD. POWERED BY EXCELLENCE.</div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    // Initialize Cart Count on Load
+    $(document).ready(function() {
+        updateCartCount();
+    });
+
+    // --- ADD TO CART FUNCTION ---
+    function addToTray(name, price, desc) {
+        let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+        
+        let existingItem = cart.find(item => item.name === name);
+
+        if (existingItem) {
+            existingItem.qty += 1;
+        } else {
+            cart.push({
+                id: Date.now(),
+                name: name,
+                price: parseFloat(price),
+                desc: desc,
+                qty: 1
+            });
+        }
+
+        localStorage.setItem('vinegarCart', JSON.stringify(cart));
+        updateCartCount();
+
+        // --- PREMIUM GOLD POPUP ---
+        Swal.fire({
+            title: 'Added to Selection!',
+            text: name + ' has been added to your plate.',
+            icon: 'success',
+            iconColor: '#D4AF37',
+            showCancelButton: true,
+            confirmButtonText: 'View Cart',
+            cancelButtonText: 'Add More',
+            customClass: {
+                popup: 'gold-popup',
+                title: 'gold-title',
+                htmlContainer: 'gold-content',
+                confirmButton: 'gold-confirm-btn',
+                cancelButton: 'gold-cancel-btn'
+            },
+            buttonsStyling: false,
+            background: '#0b0b0b'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = 'add to cart.html';
+            }
+        });
+    }
+
+    // --- UPDATE CART COUNT ---
+    function updateCartCount() {
+        let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+        let total = cart.reduce((sum, item) => sum + item.qty, 0);
+        $('#cart-count').text(total);
+    }
+</script>
+
+</body>
+</html>

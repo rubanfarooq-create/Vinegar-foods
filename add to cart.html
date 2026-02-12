@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Tray | Vinegar Food Checkout</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #0b0b0b;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(212, 175, 55, 0.2);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--dark); 
+            color: #fff; 
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top right, #1a1a1a, #0b0b0b);
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Cinzel', serif; }
+
+        .cart-header { padding: 60px 8% 20px; text-align: center; }
+        .cart-header h1 { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--gold); letter-spacing: 5px; text-transform: uppercase; }
+        .back-link { color: #888; text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s; display: inline-block; margin-bottom: 20px; }
+        .back-link:hover { color: var(--gold); transform: translateX(-5px); }
+
+        .cart-wrapper {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 40px;
+            padding: 40px 8%;
+            max-width: 1400px;
+            margin: 0 auto 100px;
+        }
+
+        .cart-items-section {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px;
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .cart-table-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 0.5fr;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .cart-item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 0.5fr;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .item-info h4 { color: #fff; font-size: 1.2rem; margin-bottom: 5px; font-family: 'Montserrat'; font-weight: 600; }
+        .item-info p { font-size: 0.75rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+
+        .qty-control { display: flex; align-items: center; gap: 10px; }
+        .qty-btn { background: none; border: 1px solid var(--border); color: var(--gold); width: 25px; height: 25px; cursor: pointer; border-radius: 50%; transition: 0.3s; }
+        .qty-btn:hover { background: var(--gold); color: #000; }
+        .qty-input {
+            background: transparent; border: none; color: #fff; width: 30px; text-align: center; font-weight: 700;
+        }
+
+        .remove-icon { color: #555; cursor: pointer; transition: 0.3s; font-size: 1.1rem; }
+        .remove-icon:hover { color: #ff4444; transform: scale(1.2) rotate(10deg); }
+
+        .summary-section {
+            background: var(--glass);
+            border: 1px solid var(--gold);
+            padding: 40px;
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+            border-radius: 20px;
+        }
+        .summary-section h2 { margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 15px; color: var(--gold); letter-spacing: 2px; }
+
+        .summary-line { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 0.95rem; color: #aaa; }
+        .summary-total { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; font-size: 1.6rem; color: #fff; font-weight: 700; }
+
+        .checkout-btn {
+            width: 100%; background: var(--gold); color: #000; border: none; padding: 22px;
+            font-family: 'Cinzel'; font-weight: 900; letter-spacing: 4px; cursor: pointer;
+            transition: var(--transition); margin-top: 30px; font-size: 1rem; border-radius: 5px;
+        }
+        .checkout-btn:hover { background: #fff; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(212,175,55,0.2); }
+
+        #empty-msg { text-align: center; padding: 80px 0; display: none; }
+        
+        /* SweetAlert Custom Classes */
+        .swal-gold-title { color: var(--gold) !important; font-family: 'Cinzel', serif; }
+        .swal-gold-confirm { background: var(--gold) !important; color: #000 !important; font-weight: 700 !important; text-transform: uppercase !important; }
+
+        @media (max-width: 992px) {
+            .cart-wrapper { grid-template-columns: 1fr; }
+            .cart-table-header { display: none; }
+            .cart-item-row { grid-template-columns: 1fr; text-align: center; gap: 20px; border: 1px solid var(--border); padding: 20px; margin-bottom: 10px; border-radius: 10px; }
+            .qty-control { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="cart-header" data-aos="fade-down">
+        <a href="meals.html" class="back-link"><i class="fas fa-long-arrow-alt-left"></i> CONTINUE DINING</a>
+        <h1>Your Selection</h1>
+    </header>
+
+    <div class="cart-wrapper">
+        <div class="cart-items-section" data-aos="fade-right">
+            <div class="cart-table-header">
+                <span>GOURMET DISH</span>
+                <span>SUBTOTAL</span>
+                <span>QUANTITY</span>
+                <span style="text-align: right;">ACTION</span>
+            </div>
+            
+            <div id="cart-items-container"></div>
+
+            <div id="empty-msg">
+                <i class="fas fa-utensils" style="font-size: 4rem; color: rgba(212, 175, 55, 0.1); margin-bottom: 30px; display: block;"></i>
+                <h3 style="color: #555; margin-bottom: 30px;">Your dining tray is currently empty</h3>
+                <a href="meals.html" class="checkout-btn" style="display: inline-block; width: auto; padding: 18px 50px; text-decoration: none;">EXPLORE THE MENU</a>
+            </div>
+        </div>
+
+        <div class="summary-section" data-aos="fade-left">
+            <h2>Bill Summary</h2>
+            <div class="summary-line">
+                <span>Dish Total</span>
+                <span id="subtotal">PKR 0</span>
+            </div>
+            <div class="summary-line">
+                <span>Royal Service Fee (5%)</span>
+                <span id="tax">PKR 0</span>
+            </div>
+            <div class="summary-line summary-total">
+                <span>TOTAL BILL</span>
+                <span id="final-total" style="color: var(--gold);">PKR 0</span>
+            </div>
+
+            <button class="checkout-btn" onclick="processOrder()">CONFIRM ORDER</button>
+            <p style="font-size: 0.65rem; color: #444; margin-top: 25px; text-align: center; text-transform: uppercase; letter-spacing: 1px;">Experience the finest culinary standards.</p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200 });
+
+        let cartData = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-msg');
+            
+            if (cartData.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.style.display = 'block';
+                document.querySelector('.cart-table-header').style.display = 'none';
+                calculateTotals();
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            document.querySelector('.cart-table-header').style.display = 'grid';
+            container.innerHTML = '';
+
+            cartData.forEach((item, index) => {
+                container.innerHTML += `
+                    <div class="cart-item-row" data-aos="fade-up">
+                        <div class="item-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.desc || 'Signature Dish'}</p>
+                        </div>
+                        <div style="color: var(--gold); font-weight:700; font-family: 'Cinzel';">PKR ${(item.price * item.qty).toLocaleString()}</div>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="updateQty(${index}, ${item.qty - 1})">-</button>
+                            <span class="qty-input">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${index}, ${item.qty + 1})">+</button>
+                        </div>
+                        <div style="text-align: right;">
+                            <i class="fas fa-trash-alt remove-icon" onclick="removeItem(${index})"></i>
+                        </div>
+                    </div>
+                `;
+            });
+
+            calculateTotals();
+        }
+
+        function updateQty(index, newQty) {
+            if (newQty < 1) {
+                removeItem(index);
+                return;
+            }
+            cartData[index].qty = parseInt(newQty);
+            saveCart();
+            renderCart();
+        }
+
+        function calculateTotals() {
+            let subtotal = cartData.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const tax = Math.round(subtotal * 0.05);
+            const total = subtotal + tax;
+
+            document.getElementById('subtotal').innerText = `PKR ${subtotal.toLocaleString()}`;
+            document.getElementById('tax').innerText = `PKR ${tax.toLocaleString()}`;
+            document.getElementById('final-total').innerText = `PKR ${total.toLocaleString()}`;
+        }
+
+        function removeItem(index) {
+            Swal.fire({
+                title: 'Remove Dish?',
+                text: "Are you sure you want to remove this from your tray?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#D4AF37',
+                cancelButtonColor: '#333',
+                confirmButtonText: 'Yes, Remove',
+                background: '#0b0b0b',
+                color: '#fff',
+                customClass: { title: 'swal-gold-title' }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    cartData.splice(index, 1);
+                    saveCart();
+                    renderCart();
+                }
+            });
+        }
+
+        function saveCart() {
+            localStorage.setItem('vinegarCart', JSON.stringify(cartData));
+        }
+
+        function processOrder() {
+            if(cartData.length === 0) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Empty Tray',
+                    text: 'Please select a dish from the menu first.',
+                    background: '#0b0b0b',
+                    color: '#fff',
+                    confirmButtonColor: '#D4AF37'
+                });
+                return;
+            }
+
+            Swal.fire({
+                title: 'Confirm Reservation',
+                text: `Your total is ${document.getElementById('final-total').innerText}. Confirm order?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'CONFIRM NOW',
+                background: '#0b0b0b',
+                color: '#fff',
+                confirmButtonColor: '#D4AF37',
+                cancelButtonColor: '#333',
+                customClass: { confirmButton: 'swal-gold-confirm' }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Confetti celebration
+                    confetti({
+                        particleCount: 150,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: ['#D4AF37', '#ffffff', '#aa8c2c']
+                    });
+
+                    Swal.fire({
+                        title: 'Order Confirmed!',
+                        text: 'Your royal feast is being prepared by our master chefs.',
+                        icon: 'success',
+                        background: '#0b0b0b',
+                        color: '#fff',
+                        confirmButtonColor: '#D4AF37'
+                    });
+
+                    cartData = [];
+                    saveCart();
+                    renderCart();
+                }
+            });
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

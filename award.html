@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Accolades | Vinegar Food | JADONS Ltd</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-bright: #FFD700;
+            --gold-dim: #aa8c2c;
+            --dark: #070707;
+            --dark-gray: #111111;
+            --text: #f4f4f4;
+            --transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--dark); 
+            color: var(--text); 
+            overflow-x: hidden;
+            padding-top: 80px; /* Space for fixed nav */
+        }
+
+        h1, h2, h3 { font-family: 'Cinzel', serif; letter-spacing: 4px; }
+
+        /* BACKGROUND TEXTURE */
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #070707 100%);
+            z-index: -1;
+        }
+
+        /* PRELOADER */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 1s ease;
+        }
+        .loader-box { border: 2px solid var(--gold); padding: 30px 50px; position: relative; overflow: hidden; }
+
+        /* --- MASTER NAVBAR STYLE --- */
+        nav {
+            background: rgba(11, 11, 11, 0.98);
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--gold);
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif; color: var(--gold);
+            font-size: 1.5rem; text-decoration: none; text-transform: uppercase;
+            font-weight: 700; display: flex; flex-direction: column; line-height: 1;
+        }
+        .logo-text span { font-size: 0.6rem; letter-spacing: 3px; color: #fff; margin-top: 5px; font-family: 'Montserrat', sans-serif; }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { 
+            color: #fff; text-decoration: none; font-size: 0.8rem; 
+            text-transform: uppercase; font-weight: 600; letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* DROPDOWN MENU */
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none; position: absolute; background: #111; min-width: 180px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); border: 1px solid var(--gold-dim);
+            top: 100%; left: 0; margin-top: 15px; padding: 10px 0;
+            animation: fadeIn 0.4s ease;
+        }
+        .dropdown-content a {
+            padding: 10px 20px; display: block; font-size: 0.65rem; color: #bbb;
+        }
+        .dropdown-content a:hover { background: #1a1a1a; color: var(--gold); padding-left: 25px; }
+        .dropdown:hover .dropdown-content { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .mobile-toggle { display: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links {
+                position: fixed; top: 70px; left: -100%; width: 100%; height: 100vh;
+                background: var(--dark); flex-direction: column; align-items: center;
+                padding-top: 50px; transition: 0.5s;
+            }
+            .nav-links.active { left: 0; }
+            .nav-links li { margin-bottom: 30px; }
+        }
+
+        /* HERO SECTION */
+        .award-hero {
+            height: 50vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=1470');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            border-bottom: 1px solid var(--gold-dim);
+        }
+        
+        .hero-title h1 { 
+            font-size: clamp(2.5rem, 8vw, 4.5rem); 
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa8c2c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .hero-title p { color: #fff; text-transform: uppercase; letter-spacing: 12px; font-size: 0.8rem; }
+
+        /* AWARDS CARDS */
+        .container { padding: 80px 8%; }
+        .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+        .award-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px 25px;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .award-card:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: var(--gold);
+            transform: translateY(-10px) !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .award-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; transition: 0.5s; }
+        .award-year { font-family: 'Cinzel'; font-size: 1.1rem; color: var(--gold-dim); display: block; margin-bottom: 8px; }
+        .award-card h3 { font-size: 1rem; color: #fff; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .award-card p { color: #888; font-size: 0.75rem; line-height: 1.6; }
+
+        /* STATS BAR */
+        .stats-bar {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            padding: 60px 5%; background: #0a0a0a;
+            border-top: 1px solid #222; border-bottom: 1px solid #222; margin: 80px 0;
+        }
+        .stat-item { border-right: 1px solid #222; display: flex; flex-direction: column; align-items: center; }
+        .stat-item h2 { color: var(--gold); font-size: 2.5rem; }
+        .stat-item p { text-transform: uppercase; font-size: 0.7rem; color: #777; }
+        .stat-item:last-child { border: none; }
+
+       /* --- PREMIUM FOOTER SECTION --- */
+footer {
+    background: linear-gradient(to top, #000 0%, #080808 100%);
+    padding: 100px 8% 40px;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    color: #fff;
+    margin-top: 50px;
+}
+
+/* Footer Grid Layout */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 60px;
+}
+
+/* Headings Style */
+.footer-col h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.footer-col h4 {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    position: relative;
+}
+
+/* Heading ke niche gold line decor */
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 35px;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* Paragraph & Links */
+.footer-col p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 0.9rem;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 15px;
+}
+
+.footer-col ul li a {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.4s ease;
+    display: inline-block;
+}
+
+.footer-col ul li a:hover {
+    color: var(--gold);
+    transform: translateX(8px); /* Hover par link side mein move hoga */
+}
+
+/* Social Media Icons */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.5s ease;
+}
+
+.social-links a:hover {
+    background: var(--gold);
+    color: #000;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* Newsletter Input Field */
+.footer-col input[type="email"] {
+    width: 100%;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+
+.footer-col input[type="email"]:focus {
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* Copyright Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #555;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1100px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 80px 5% 30px;
+        text-align: center;
+    }
+    .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .social-links {
+        justify-content: center;
+    }
+}
+        @media (max-width: 992px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+            .stat-item:nth-child(2) { border-right: none; }
+        }
+
+         .book-btn {
+            padding: 10px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 2px; transition: 0.4s;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div id="preloader">
+        <div class="loader-box">
+            <h2 style="font-family: 'Cinzel'; color: var(--gold); letter-spacing: 8px;">VINEGAR FOOD</h2>
+            <p style="color: #fff; font-size: 0.6rem; letter-spacing: 4px; text-align: center; margin-top: 10px;">JADONS LTD</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo-text">
+            VinegarFood
+            <span>JADONS LTD</span>
+        </a>
+        
+        <ul class="nav-links" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">Our Story</a></li>
+            <li class="dropdown">
+                <a href="meals.html">Menu <i class="fas fa-chevron-down" style="font-size: 0.5rem; margin-left: 3px;"></i></a>
+                <div class="dropdown-content">
+                    <a href="regular.html">Regular</a>
+                    <a href="lunch.html">Lunch Specials</a>
+                    <a href="snacks.html">Quick Snacks</a>
+                    <a href="dessert.html">Desserts</a>
+                    <a href="beverage.html">Beverages</a>
+                </div>
+            </li>
+            <li><a href="award.html" style="color: var(--gold);">Awards</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="mobile-toggle" onclick="toggleNavbar()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="award-hero">
+        <div class="hero-title">
+            <p>A Journey of Excellence</p>
+            <h1>Grand Accolades</h1>
+            <div style="width: 120px; height: 1px; background: var(--gold); margin: 30px auto;"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="awards-grid">
+            
+            <div class="award-card">
+                <span class="award-year">2026</span>
+                <div class="award-icon"><i class="fas fa-trophy"></i></div>
+                <h3>Culinary King Award</h3>
+                <p>Recognized as the #1 premium dining destination for authentic fusion cuisine.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2026</span>
+                <div class="award-icon"><i class="fas fa-globe-asia"></i></div>
+                <h3>Best In Asia</h3>
+                <p>Top ranking luxury chain across the Asian continent by FoodGuide.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2026</span>
+                <div class="award-icon"><i class="fas fa-leaf"></i></div>
+                <h3>Sustainable Future</h3>
+                <p>Awarded for 100% zero-waste kitchen practices globally.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2026</span>
+                <div class="award-icon"><i class="fas fa-wine-glass-alt"></i></div>
+                <h3>Sommelier's Choice</h3>
+                <p>Best vintage collection curation in fine dining.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2026</span>
+                <div class="award-icon"><i class="fas fa-star"></i></div>
+                <h3>Michelin Service</h3>
+                <p>Three-star equivalent service rating for hospitality excellence.</p>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2025</span>
+                <div class="award-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Chef of the Year</h3>
+                <p>Executive Chef Jadon awarded for innovative vinegar infusion techniques.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2025</span>
+                <div class="award-icon"><i class="fas fa-gem"></i></div>
+                <h3>Luxury Lifestyle</h3>
+                <p>Winner of the Global Luxury Lifestyle Awards for Ambience.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2025</span>
+                <div class="award-icon"><i class="fas fa-users"></i></div>
+                <h3>People's Choice</h3>
+                <p>Voted most beloved family dining experience by EatOut Magazine.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2025</span>
+                <div class="award-icon"><i class="fas fa-building"></i></div>
+                <h3>Best Architecture</h3>
+                <p>Awarded for the interior design of our flagship London branch.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2025</span>
+                <div class="award-icon"><i class="fas fa-fire"></i></div>
+                <h3>Hottest New Menu</h3>
+                <p>Recognized for the "Royal Vinegar" seasonal menu launch.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2025</span>
+                <div class="award-icon"><i class="fas fa-heart"></i></div>
+                <h3>Romantic Spot</h3>
+                <p>Top 10 places for Anniversary dinners worldwide.</p>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <div class="award-icon"><i class="fas fa-medal"></i></div>
+                <h3>Golden Spoon</h3>
+                <p>Awarded for maintaining world-class kitchen standards.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <div class="award-icon"><i class="fas fa-pizza-slice"></i></div>
+                <h3>Best Fusion Dish</h3>
+                <p>Gold medal for the signature Truffle Vinegar Pizza.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <div class="award-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Business Dining</h3>
+                <p>Preferred destination for corporate luxury meetings.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <div class="award-icon"><i class="fas fa-seedling"></i></div>
+                <h3>Organic Certified</h3>
+                <p>100% Organic Certification across all 1000 branches.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <div class="award-icon"><i class="fas fa-cocktail"></i></div>
+                <h3>Mixology Masters</h3>
+                <p>Best Non-Alcoholic Mocktail menu innovation.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <div class="award-icon"><i class="fas fa-shipping-fast"></i></div>
+                <h3>Fastest Premium</h3>
+                <p>Excellence in delivery logistics for premium food.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <div class="award-icon"><i class="fas fa-desktop"></i></div>
+                <h3>Digital Experience</h3>
+                <p>Best User Experience for the VinegarFood App.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <div class="award-icon"><i class="fas fa-user-tie"></i></div>
+                <h3>Hospitality Gold</h3>
+                <p>Training excellence award for floor staff.</p>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <div class="award-icon"><i class="fas fa-globe"></i></div>
+                <h3>Global Chain</h3>
+                <p>Fastest growing luxury food chain in 72 countries.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <div class="award-icon"><i class="fas fa-bread-slice"></i></div>
+                <h3>Artisan Bakery</h3>
+                <p>Best in-house sourdough and bread selection.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <div class="award-icon"><i class="fas fa-fish"></i></div>
+                <h3>Seafood Safety</h3>
+                <p>Highest standards in fresh seafood procurement.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <div class="award-icon"><i class="fas fa-mug-hot"></i></div>
+                <h3>Best Coffee Brew</h3>
+                <p>Silver medal at the International Barista Awards.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <div class="award-icon"><i class="fas fa-child"></i></div>
+                <h3>Kid Friendly</h3>
+                <p>Best nutritious gourmet menu for children.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <div class="award-icon"><i class="fas fa-store"></i></div>
+                <h3>Hygiene King</h3>
+                <p>Five-star hygiene rating in every single outlet.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <div class="award-icon"><i class="fas fa-pepper-hot"></i></div>
+                <h3>Spice Master</h3>
+                <p>Award for authentic use of traditional spices.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <div class="award-icon"><i class="fas fa-certificate"></i></div>
+                <h3>Halal Certified</h3>
+                <p>Global trust award for Halal compliance.</p>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2022</span>
+                <div class="award-icon"><i class="fas fa-crown"></i></div>
+                <h3>Royal Standard</h3>
+                <p>Honored by the Culinary Institute for Standards.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2022</span>
+                <div class="award-icon"><i class="fas fa-ice-cream"></i></div>
+                <h3>Dessert Innovation</h3>
+                <p>Best Gelato flavor profile of the year.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2022</span>
+                <div class="award-icon"><i class="fas fa-carrot"></i></div>
+                <h3>Vegetarian Gold</h3>
+                <p>Best plant-based fine dining menu options.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2022</span>
+                <div class="award-icon"><i class="fas fa-music"></i></div>
+                <h3>Ambience Sound</h3>
+                <p>Award for best acoustic dining environment.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2022</span>
+                <div class="award-icon"><i class="fas fa-hands-helping"></i></div>
+                <h3>Community Hero</h3>
+                <p>Recognized for charity food drives during holidays.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2022</span>
+                <div class="award-icon"><i class="fas fa-cheese"></i></div>
+                <h3>Fromage Award</h3>
+                <p>Best curated cheese selection in Europe.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2022</span>
+                <div class="award-icon"><i class="fas fa-glass-martini-alt"></i></div>
+                <h3>Glassware Design</h3>
+                <p>Award for custom crystal glassware usage.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2022</span>
+                <div class="award-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Energy Efficient</h3>
+                <p>Green Energy usage award for kitchens.</p>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2021</span>
+                <div class="award-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Rising Star</h3>
+                <p>Fastest brand expansion in the Middle East.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2021</span>
+                <div class="award-icon"><i class="fas fa-lemon"></i></div>
+                <h3>Zest Award</h3>
+                <p>Unique usage of citrus and acids in cooking.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2021</span>
+                <div class="award-icon"><i class="fas fa-concierge-bell"></i></div>
+                <h3>Front of House</h3>
+                <p>Best Reception and Concierge team.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2021</span>
+                <div class="award-icon"><i class="fas fa-book-open"></i></div>
+                <h3>Best Cookbook</h3>
+                <p>"The Vinegar Chronicles" - Best Seller.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2020</span>
+                <div class="award-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Resilience Award</h3>
+                <p>Outstanding service during challenging times.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2020</span>
+                <div class="award-icon"><i class="fas fa-laptop-house"></i></div>
+                <h3>Home Dining</h3>
+                <p>Best premium home-delivery packaging.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2019</span>
+                <div class="award-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Innovation Start</h3>
+                <p>Pioneering the modern vinegar-reduction trend.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2018</span>
+                <div class="award-icon"><i class="fas fa-anchor"></i></div>
+                <h3>Legacy Founder</h3>
+                <p>Lifetime achievement award for Founder Jadon.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2015</span>
+                <div class="award-icon"><i class="fas fa-flag"></i></div>
+                <h3>First Milestone</h3>
+                <p>Celebrating the opening of the 100th branch.</p>
+            </div>
+            <div class="award-card">
+                <span class="award-year">2010</span>
+                <div class="award-icon"><i class="fas fa-star-half-alt"></i></div>
+                <h3>Emerging Brand</h3>
+                <p>Top 5 Emerging Food Brands of the Decade.</p>
+            </div>
+             <div class="award-card">
+                <span class="award-year">2005</span>
+                <div class="award-icon"><i class="fas fa-seedling"></i></div>
+                <h3>Roots Award</h3>
+                <p>Best local sourcing initiative in the region.</p>
+            </div>
+             <div class="award-card">
+                <span class="award-year">2000</span>
+                <div class="award-icon"><i class="fas fa-hourglass-start"></i></div>
+                <h3>The Beginning</h3>
+                <p>Recognized as the most promising startup.</p>
+            </div>
+
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><h2>1000+</h2><p>Global Outlets</p></div>
+            <div class="stat-item"><h2>150+</h2><p>Total Awards</p></div>
+            <div class="stat-item"><h2>28</h2><p>Executive Chefs</p></div>
+            <div class="stat-item"><h2>100%</h2><p>Pure Organic</p></div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="index.html" style="padding: 18px 50px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-family: 'Cinzel'; text-transform: uppercase; letter-spacing: 4px; transition: 0.5s;">
+                <i class="fas fa-arrow-left" style="margin-right: 15px;"></i> Back To Home
+            </a>
+        </div>
+    </div>
+ <footer>
+        <div class="footer-grid">
+            <div class="footer-col" data-aos="fade-up">
+                <h3 style="font-family: 'Cinzel'; color: var(--gold); font-size: 1.8rem; margin-bottom: 25px;">VINEGAR FOOD</h3>
+                <p>The pinnacle of fine dining experience. JADONS Ltd is committed to delivering a royal atmosphere across all our global destinations.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                <h4>EXPLORE</h4>
+                <ul>
+                    <li><a href="meals.html">The Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="aboutus.html">Our Heritage</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="snack.html">Snacks</a></li>
+                    <li><a href="catering.html">Catering</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                <h4>NEWSLETTER</h4>
+                <div style="position: relative; margin-top: 20px;">
+                    <input type="email" placeholder="YOUR EMAIL" style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: #fff;">
+                    <button class="book-btn" style="width: 100%; margin-top: 15px;">SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 JADONS LTD. POWERED BY EXCELLENCE.</div>
+    </footer>
+
+    <script>
+        // Optimized Script for 50+ Items
+        window.onload = function() {
+            setTimeout(() => {
+                const loader = document.getElementById('preloader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 1000);
+                
+                // Only reveal the first few immediately so page doesn't look empty
+                initialReveal();
+            }, 800);
+        };
+
+        function toggleNavbar() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Reveal only first 8 items immediately
+        function initialReveal() {
+            const cards = document.querySelectorAll('.award-card');
+            for(let i = 0; i < 8; i++) {
+                if(cards[i]) {
+                    setTimeout(() => {
+                        cards[i].style.opacity = '1';
+                        cards[i].style.transform = 'translateY(0)';
+                    }, 100 * i);
+                }
+            }
+        }
+
+        // Use Intersection Observer for the rest (Better Performance for 50 items)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    // Stop observing once revealed
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Start observing all cards
+        document.querySelectorAll('.award-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

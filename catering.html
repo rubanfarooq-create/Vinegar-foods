@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Catering | Vinegar Food | JADONS Ltd</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #050505;
+            --dark-glass: rgba(5, 5, 5, 0.85);
+            --text: #ffffff;
+            --transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body.light-mode {
+            --dark: #f9f9f9;
+            --dark-glass: rgba(255, 255, 255, 0.9);
+            --text: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--dark); color: var(--text); overflow-x: hidden; transition: background 0.5s; }
+        h1, h2, h3, h4 { font-family: 'Cinzel', serif; }
+
+        /* --- PRELOADER --- */
+        #preloader { position: fixed; inset: 0; background: #000; z-index: 10000; display: flex; justify-content: center; align-items: center; }
+        .loader-logo { font-family: 'Cinzel'; color: var(--gold); font-size: 2rem; letter-spacing: 10px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 5000;
+            padding: 25px 6%; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition); background: var(--dark-glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+        }
+
+        .logo-text { font-family: 'Cinzel'; font-size: 1.8rem; color: var(--gold); text-decoration: none; font-weight: 700; line-height: 0.9; display: flex; flex-direction: column; }
+        .logo-text span { font-family: 'Montserrat'; font-size: 0.55rem; letter-spacing: 5px; color: var(--text); margin-top: 5px; }
+
+        .nav-right { display: flex; align-items: center; gap: 40px; }
+        .nav-links { display: flex; gap: 35px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 2px; }
+
+        /* --- SIDEBAR --- */
+        .sidebar { position: fixed; top: 0; right: -400px; width: 400px; height: 100%; background: var(--dark); border-left: 1px solid var(--gold); z-index: 6001; padding: 60px 40px; transition: 0.6s cubic-bezier(0.77,0.2,0.05,1.0); overflow-y: auto; }
+        .sidebar.active { right: 0; }
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); visibility: hidden; opacity: 0; z-index: 6000; backdrop-filter: blur(5px); }
+        .sidebar-overlay.active { visibility: visible; opacity: 1; }
+
+        /* --- HERO --- */
+        .hero { height: 80vh; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-top: 80px; }
+        #hero-video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; z-index: -1; object-fit: cover; opacity: 0.6; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.4), var(--dark)); }
+        .hero-content { z-index: 1; }
+        .hero-line { width: 80px; height: 2px; background: var(--gold); margin: 25px auto; transition: 1s; }
+        .hero:hover .hero-line { width: 200px; }
+
+        /* --- SERVICE CARDS --- */
+        .section-padding { padding: 100px 8%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+
+        .service-card { background: rgba(255,255,255,0.03); border: 1px solid #222; border-radius: 20px; overflow: hidden; transition: var(--transition); }
+        .card-img-box { width: 100%; height: 240px; overflow: hidden; }
+        .card-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; opacity: 0.8; }
+        .service-card:hover { transform: translateY(-15px); border-color: var(--gold); }
+        .service-card:hover .card-img-box img { transform: scale(1.1); opacity: 1; }
+        .card-content { padding: 40px; text-align: center; }
+        .card-content h3 { color: var(--gold); margin-bottom: 20px; font-size: 1.4rem; }
+        .card-content ul { list-style: none; text-align: left; }
+        .card-content li { font-size: 0.9rem; color: #aaa; margin-bottom: 12px; position: relative; padding-left: 20px; }
+        .card-content li::before { content: '◈'; position: absolute; left: 0; color: var(--gold); }
+
+        /* --- FORM --- */
+        .form-box { max-width: 900px; margin: 0 auto; background: rgba(255,255,255,0.02); padding: 60px; border: 1px solid rgba(212,175,55,0.1); border-radius: 20px; backdrop-filter: blur(10px); }
+        input, select, textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid #333; padding: 15px 0; color: #fff; font-family: 'Montserrat'; outline: none; margin-bottom: 25px; transition: 0.4s; }
+        input:focus, select:focus, textarea:focus { border-bottom: 1px solid var(--gold); }
+        .btn-gold { width: 100%; padding: 20px; background: var(--gold); color: #000; border: none; font-family: 'Cinzel'; font-weight: 900; cursor: pointer; text-transform: uppercase; letter-spacing: 5px; border-radius: 50px; transition: 0.5s; }
+        .btn-gold:hover { background: #fff; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+
+        /* --- SUCCESS MODAL --- */
+        #success-msg { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #111; border: 1px solid var(--gold); padding: 50px; z-index: 10000; text-align: center; border-radius: 20px; box-shadow: 0 0 50px rgba(0,0,0,1); }
+
+        /* --- FOOTER --- */
+        footer { background: #000; padding: 100px 8% 40px; border-top: 1px solid rgba(212, 175, 55, 0.2); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 60px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 30px; letter-spacing: 2px; }
+        .footer-col a { color: #666; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--gold); padding-left: 10px; }
+         .book-btn {
+            padding: 10px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 2px; transition: 0.4s;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+
+          footer {
+            background: linear-gradient(to top, #000 0%, #080808 100%);
+            padding: 120px 8% 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: #fff;
+            position: relative;
+        }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 60px; }
+        .footer-col h4 { color: var(--gold); font-family: 'Cinzel'; font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 35px; position: relative; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 15px; }
+        .footer-col ul li a { color: #666; text-decoration: none; font-size: 0.9rem; transition: 0.4s; }
+        .footer-col ul li a:hover { color: var(--gold); padding-left: 10px; }
+        .social-links { margin-top: 30px; display: flex; gap: 20px; }
+        .social-links a { width: 45px; height: 45px; border: 1px solid rgba(212, 175, 55, 0.3); display: flex; justify-content: center; align-items: center; color: var(--gold); border-radius: 50%; transition: 0.5s; text-decoration: none; }
+        .social-links a:hover { background: var(--gold); color: #000; transform: translateY(-8px); }
+        .footer-bottom { text-align: center; margin-top: 100px; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.75rem; color: #444; letter-spacing: 4px; }
+
+    </style>
+</head>
+<body>
+
+    <div id="preloader"><div class="loader-logo">VINEGAR FOOD</div></div>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo-text">VinegarFood<span>JADONS LTD</span></a>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="meals.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div style="cursor: pointer; color: var(--gold); font-size: 1.6rem; margin-left: 20px;" onclick="toggleSidebar()"><i class="fas fa-bars-staggered"></i></div>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <h2 style="font-family: 'Cinzel'; color: var(--gold); margin-bottom: 40px;">Experience</h2>
+        <ul style="list-style: none;">
+            <li style="margin-bottom: 25px;"><a href="index.html" style="text-decoration: none; color: white; font-family: 'Cinzel'; font-size: 1.4rem;">Home</a></li>
+            <li style="margin-bottom: 25px;"><a href="meals.html" style="text-decoration: none; color: white; font-family: 'Cinzel'; font-size: 1.4rem;">Menu</a></li>
+        </ul>
+        <div style="margin-top: 40px; display: flex; align-items: center; gap: 15px;">
+            <p style="font-size: 0.7rem; font-weight: 700;">LIGHT MODE</p>
+            <input type="checkbox" id="toggle_checkbox" style="display: none;" onchange="document.body.classList.toggle('light-mode')">
+            <label for="toggle_checkbox" style="width: 55px; height: 28px; border: 1px solid var(--gold); border-radius: 20px; position: relative; cursor: pointer; display: block;">
+                <span id="toggle-circle" style="position: absolute; width: 20px; height: 20px; background: var(--gold); border-radius: 50%; top: 3px; left: 4px; transition: 0.3s;"></span>
+            </label>
+        </div>
+    </div>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline id="hero-video"><source src="pics/200140-912119486_small.mp4" type="video/mp4"></video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="zoom-out">
+            <p style="letter-spacing: 10px; font-size: 0.7rem; text-transform: uppercase; color: var(--gold);">Exquisite Culinary Management</p>
+            <h1 style="color: #fff;">The Royal Banquet</h1>
+            <div class="hero-line"></div>
+        </div>
+    </section>
+
+    <div class="section-padding">
+        <h2 style="text-align: center; margin-bottom: 60px;" data-aos="fade-up">Curated Services</h2>
+        <div class="grid">
+            <div class="service-card" data-aos="fade-up">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=800" alt="Wedding"></div>
+                <div class="card-content">
+                    <h3>Grand Weddings</h3>
+                    <ul><li>Bespoke Multi-Cuisine Menu</li><li>Artisanal Live Stations</li><li>Silver Service Hospitality</li></ul>
+                </div>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=800" alt="Corporate"></div>
+                <div class="card-content">
+                    <h3>Corporate Affairs</h3>
+                    <ul><li>Annual Gala Dinners</li><li>Executive Boardroom Platters</li><li>Seamless Logistics</li></ul>
+                </div>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=800" alt="Home Chef"></div>
+                <div class="card-content">
+                    <h3>Private Chef</h3>
+                    <ul><li>Private 7-Course Degustation</li><li>Chef Interaction</li><li>Elite Butler Service</li></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-padding form-section" id="booking">
+        <div class="form-box" data-aos="fade-up">
+            <h2 style="text-align: center; color: var(--gold); margin-bottom: 40px;">Bespoke Inquiry</h2>
+            <form id="cateringForm">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <select required><option value="" disabled selected>Event Genre</option><option>Wedding</option><option>Corporate</option><option>Private</option></select>
+                <textarea placeholder="Vision & Special Requirements..." rows="4"></textarea>
+                <button type="submit" class="btn-gold">Request Bespoke Quote</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="success-msg">
+        <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--gold); margin-bottom: 20px; display: block;"></i>
+        <h2 style="color: var(--gold); margin-bottom: 10px;">Inquiry Sent</h2>
+        <p style="color: #888;">Our specialist will contact you shortly.</p>
+        <button onclick="closeMsg()" class="btn-gold" style="margin-top: 25px; padding: 10px 30px; width: auto;">Return</button>
+    </div>
+
+     <footer>
+        <div class="footer-grid">
+            <div class="footer-col" data-aos="fade-up">
+                <h3 style="font-family: 'Cinzel'; color: var(--gold); font-size: 1.8rem; margin-bottom: 25px;">VINEGAR FOOD</h3>
+                <p>The pinnacle of fine dining experience. JADONS Ltd is committed to delivering a royal atmosphere across all our global destinations.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                <h4>EXPLORE</h4>
+                <ul>
+                    <li><a href="meals.html">The Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="aboutus.html">Our Heritage</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="snack.html">Snacks</a></li>
+                    <li><a href="catering.html">Catering</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                <h4>NEWSLETTER</h4>
+                <div style="position: relative; margin-top: 20px;">
+                    <input type="email" placeholder="YOUR EMAIL" style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: #fff;">
+                    <button class="book-btn" style="width: 100%; margin-top: 15px;">SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 JADONS LTD. POWERED BY EXCELLENCE.</div>
+    </footer>
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+        window.onload = () => { setTimeout(() => { document.getElementById('preloader').style.display = 'none'; }, 1000); };
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('active'); document.getElementById('overlay').classList.toggle('active'); }
+        document.getElementById('cateringForm').addEventListener('submit', function(e) { e.preventDefault(); document.getElementById('success-msg').style.display = 'block'; });
+        function closeMsg() { document.getElementById('success-msg').style.display = 'none'; document.getElementById('cateringForm').reset(); }
+    </script>
+</body>
+</html>

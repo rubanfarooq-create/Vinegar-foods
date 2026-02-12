@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Feedback | Vinegar Food | JADONS Ltd</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #050505;
+            --dark-glass: rgba(5, 5, 5, 0.85);
+            --text: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body.light-mode {
+            --dark: #f9f9f9;
+            --dark-glass: rgba(255, 255, 255, 0.9);
+            --text: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--dark); color: var(--text); overflow-x: hidden; transition: background 0.5s; }
+        h1, h2, h3, h4 { font-family: 'Cinzel', serif; }
+
+        /* --- PRELOADER --- */
+        #preloader { position: fixed; inset: 0; background: #000; z-index: 10000; display: flex; justify-content: center; align-items: center; }
+        .loader-logo { font-family: 'Cinzel'; color: var(--gold); font-size: 2rem; letter-spacing: 10px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 5000;
+            padding: 25px 6%; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition); background: var(--dark-glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+        }
+
+        .logo-text { font-family: 'Cinzel'; font-size: 1.8rem; color: var(--gold); text-decoration: none; font-weight: 700; line-height: 0.9; display: flex; flex-direction: column; }
+        .logo-text span { font-family: 'Montserrat'; font-size: 0.55rem; letter-spacing: 5px; color: var(--text); margin-top: 5px; }
+
+        /* --- FEEDBACK FORM --- */
+        .main-container { max-width: 1200px; margin: 100px auto 0; padding: 80px 5%; display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
+
+        .rating-stats { background: rgba(212, 175, 55, 0.03); padding: 30px; border: 1px solid rgba(212, 175, 55, 0.1); border-radius: 15px; margin-top: 40px; }
+        .stat-row { display: flex; align-items: center; margin-bottom: 20px; }
+        .stat-bar { flex-grow: 1; height: 6px; background: #222; position: relative; margin: 0 15px; border-radius: 10px; }
+        .bar-fill { height: 100%; background: var(--gold); position: absolute; left: 0; top: 0; border-radius: 10px; box-shadow: 0 0 10px var(--gold); }
+
+        .feedback-form { background: rgba(255, 255, 255, 0.02); padding: 50px; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; backdrop-filter: blur(10px); }
+        
+        /* Star Rating Animation */
+        .star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 10px; margin-bottom: 30px; }
+        .star-rating input { display: none; }
+        .star-rating label { font-size: 2rem; color: #333; cursor: pointer; transition: 0.3s; }
+        .star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: var(--gold); text-shadow: 0 0 15px var(--gold); }
+
+        .input-box { margin-bottom: 25px; }
+        .input-box label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 10px; font-weight: 700; }
+        input, textarea { width: 100%; padding: 15px; background: rgba(0,0,0,0.5); border: 1px solid #333; color: #fff; font-family: 'Montserrat'; border-radius: 8px; outline: none; transition: 0.3s; }
+        input:focus, textarea:focus { border-color: var(--gold); }
+
+        .btn-submit { width: 100%; padding: 20px; background: var(--gold); color: #000; border: none; font-family: 'Cinzel'; font-weight: 900; cursor: pointer; text-transform: uppercase; letter-spacing: 4px; border-radius: 50px; transition: 0.5s; }
+        .btn-submit:hover { background: #fff; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255,255,255,0.2); }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-section { padding: 80px 8%; background: #000; }
+        .reviews-container { display: flex; flex-direction: column; gap: 25px; }
+        
+        .review-card { 
+            background: rgba(255,255,255,0.03); 
+            border-left: 4px solid var(--gold); 
+            padding: 30px; 
+            border-radius: 0 15px 15px 0; 
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .review-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 10px; }
+        .review-name { font-family: 'Cinzel'; color: var(--gold); font-size: 1.1rem; margin-bottom: 5px; }
+        .review-text { font-style: italic; color: #aaa; font-size: 0.95rem; }
+
+        footer { padding: 40px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.2); }
+
+         .book-btn {
+            padding: 10px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 2px; transition: 0.4s;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+
+          footer {
+            background: linear-gradient(to top, #000 0%, #080808 100%);
+            padding: 120px 8% 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: #fff;
+            position: relative;
+        }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 60px; }
+        .footer-col h4 { color: var(--gold); font-family: 'Cinzel'; font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 35px; position: relative; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 15px; }
+        .footer-col ul li a { color: #666; text-decoration: none; font-size: 0.9rem; transition: 0.4s; }
+        .footer-col ul li a:hover { color: var(--gold); padding-left: 10px; }
+        .social-links { margin-top: 30px; display: flex; gap: 20px; }
+        .social-links a { width: 45px; height: 45px; border: 1px solid rgba(212, 175, 55, 0.3); display: flex; justify-content: center; align-items: center; color: var(--gold); border-radius: 50%; transition: 0.5s; text-decoration: none; }
+        .social-links a:hover { background: var(--gold); color: #000; transform: translateY(-8px); }
+        .footer-bottom { text-align: center; margin-top: 100px; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.75rem; color: #444; letter-spacing: 4px; }
+
+    </style>
+</head>
+<body>
+
+    <div id="preloader"><div class="loader-logo">VINEGAR FOOD</div></div>
+
+    <nav>
+        <a href="index.html" class="logo-text">VinegarFood<span>JADONS LTD</span></a>
+        <div style="display: flex; gap: 30px;">
+            <a href="index.html" style="color: #fff; text-decoration: none; font-size: 0.8rem; letter-spacing: 2px;">HOME</a>
+            <a href="meals.html" style="color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px;">MENU</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="info-panel" data-aos="fade-right">
+            <h2>Guest Satisfaction</h2>
+            <p>Your feedback helps us maintain the JADONS standard of excellence.</p>
+            <div class="rating-stats">
+                <div class="stat-row">
+                    <span style="width: 80px; font-size: 0.7rem;">TASTE</span>
+                    <div class="stat-bar"><div class="bar-fill" style="width: 95%;"></div></div>
+                    <span style="font-size: 0.7rem;">95%</span>
+                </div>
+                <div class="stat-row">
+                    <span style="width: 80px; font-size: 0.7rem;">SERVICE</span>
+                    <div class="stat-bar"><div class="bar-fill" style="width: 88%;"></div></div>
+                    <span style="font-size: 0.7rem;">88%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="feedback-form" data-aos="fade-left">
+            <form id="feedbackForm">
+                <div class="input-box">
+                    <label>Overall Experience</label>
+                    <div class="star-rating">
+                        <input type="radio" name="stars" id="star5" value="5" required><label for="star5" class="fas fa-star"></label>
+                        <input type="radio" name="stars" id="star4" value="4"><label for="star4" class="fas fa-star"></label>
+                        <input type="radio" name="stars" id="star3" value="3"><label for="star3" class="fas fa-star"></label>
+                        <input type="radio" name="stars" id="star2" value="2"><label for="star2" class="fas fa-star"></label>
+                        <input type="radio" name="stars" id="star1" value="1"><label for="star1" class="fas fa-star"></label>
+                    </div>
+                </div>
+                <div class="input-box">
+                    <label>Guest Name</label>
+                    <input type="text" id="guestName" placeholder="Your Name" required>
+                </div>
+                <div class="input-box">
+                    <label>Message</label>
+                    <textarea id="guestMessage" rows="4" placeholder="Share your experience..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Sign Guestbook</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="reviews-section">
+        <h2 style="text-align: center; color: var(--gold); margin-bottom: 40px;">Testimonials</h2>
+        <div class="reviews-container" id="reviewsContainer">
+            <div class="review-card">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <div class="review-name">Zain Ahmed</div>
+                <p class="review-text">"The Mutton Kunna was out of this world. Highly recommended!"</p>
+            </div>
+        </div>
+    </section>
+
+  <footer>
+        <div class="footer-grid">
+            <div class="footer-col" data-aos="fade-up">
+                <h3 style="font-family: 'Cinzel'; color: var(--gold); font-size: 1.8rem; margin-bottom: 25px;">VINEGAR FOOD</h3>
+                <p>The pinnacle of fine dining experience. JADONS Ltd is committed to delivering a royal atmosphere across all our global destinations.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                <h4>EXPLORE</h4>
+                <ul>
+                    <li><a href="meals.html">The Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="aboutus.html">Our Heritage</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="contact.html">Reservations</a></li>
+                    <li><a href="catering.html">Catering</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                <h4>NEWSLETTER</h4>
+                <div style="position: relative; margin-top: 20px;">
+                    <input type="email" placeholder="YOUR EMAIL" style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: #fff;">
+                    <button class="book-btn" style="width: 100%; margin-top: 15px;">SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 JADONS LTD. POWERED BY EXCELLENCE.</div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+        window.onload = () => { document.getElementById('preloader').style.display = 'none'; };
+
+        // REAL-TIME FUNCTIONALITY
+        const form = document.getElementById('feedbackForm');
+        const container = document.getElementById('reviewsContainer');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // 1. Get Values
+            const name = document.getElementById('guestName').value;
+            const message = document.getElementById('guestMessage').value;
+            const rating = form.querySelector('input[name="stars"]:checked').value;
+
+            // 2. Create Star HTML
+            let starsHTML = '';
+            for(let i=0; i<5; i++) {
+                starsHTML += i < rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+
+            // 3. Create New Review Card
+            const newReview = document.createElement('div');
+            newReview.className = 'review-card';
+            newReview.innerHTML = `
+                <div class="review-stars">${starsHTML}</div>
+                <div class="review-name">${name}</div>
+                <p class="review-text">"${message}"</p>
+            `;
+
+            // 4. Add to Top of Container
+            container.prepend(newReview);
+
+            // 5. Reset Form & Alert
+            form.reset();
+            alert('Thank you, ' + name + '! Your royal feedback has been added.');
+        });
+    </script>
+</body>
+</html>

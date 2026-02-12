@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regular Meals | Vinegar Food | JADONS Ltd</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-dim: #aa8c2c;
+            --dark: #0b0b0b;
+            --dark-gray: #151515;
+            --text: #f4f4f4;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* 1. PRELOADER */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark); display: flex; justify-content: center;
+            align-items: center; z-index: 9999; transition: opacity 1s ease;
+        }
+        .loader-logo { font-family: 'Cinzel', serif; color: var(--gold); font-size: 2rem; border: 2px solid var(--gold); padding: 20px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* 2. NAVIGATION */
+        nav {
+            background: rgba(11, 11, 11, 0.98);
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--gold);
+            position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif; color: var(--gold);
+            font-size: 1.5rem; text-decoration: none; text-transform: uppercase;
+            font-weight: 700; display: flex; flex-direction: column; line-height: 1;
+        }
+        .logo-text span { font-size: 0.6rem; letter-spacing: 3px; color: #fff; margin-top: 5px; font-family: 'Montserrat', sans-serif; }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* 3. HERO SECTION */
+        header {
+            padding: 100px 5% 60px; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+                        url('https://images.unsplash.com/photo-1547928576-a4a33237ce35?q=80&w=1200');
+            background-size: cover; background-position: center;
+            border-bottom: 1px solid #333;
+        }
+        header h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 3rem; letter-spacing: 5px; margin-bottom: 10px; }
+
+        /* 4. FOOD CARDS */
+        .container { padding: 50px 8%; max-width: 1300px; margin: 0 auto; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; }
+        
+        .food-card { 
+            background: #111; border-radius: 4px; overflow: hidden; 
+            border: 1px solid #222; transition: var(--transition);
+            position: relative;
+        }
+        .food-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        
+        .badge {
+            position: absolute; top: 15px; right: 15px;
+            background: var(--gold); color: #000;
+            padding: 4px 12px; font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; z-index: 10;
+        }
+
+        .image-box { width: 100%; height: 250px; overflow: hidden; }
+        .image-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .food-card:hover .image-box img { transform: scale(1.1); }
+        
+        .card-content { padding: 25px; text-align: left; }
+        .card-content h3 { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 12px; font-size: 1.2rem; }
+        .card-content p { color: #888; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.4; height: 40px; }
+
+        .price-tag { 
+            color: #fff; font-family: 'Cinzel'; font-weight: 700; font-size: 1.2rem; 
+            border-top: 1px solid #222; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* 5. BUTTON */
+        .btn-container { text-align: center; margin-top: 60px; }
+        .btn-gold {
+            display: inline-block; background: var(--gold); color: #000;
+            padding: 15px 35px; text-decoration: none; font-family: 'Cinzel', serif;
+            font-weight: 700; text-transform: uppercase; font-size: 0.8rem;
+            letter-spacing: 2px; transition: 0.3s;
+        }
+        .btn-gold:hover { background: #fff; transform: scale(1.05); }
+
+         .book-btn {
+            padding: 10px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 2px; transition: 0.4s;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+
+           footer {
+            background: linear-gradient(to top, #000 0%, #080808 100%);
+            padding: 120px 8% 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: #fff;
+            position: relative;
+        }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 60px; }
+        .footer-col h4 { color: var(--gold); font-family: 'Cinzel'; font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 35px; position: relative; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 15px; }
+        .footer-col ul li a { color: #666; text-decoration: none; font-size: 0.9rem; transition: 0.4s; }
+        .footer-col ul li a:hover { color: var(--gold); padding-left: 10px; }
+        .social-links { margin-top: 30px; display: flex; gap: 20px; }
+        .social-links a { width: 45px; height: 45px; border: 1px solid rgba(212, 175, 55, 0.3); display: flex; justify-content: center; align-items: center; color: var(--gold); border-radius: 50%; transition: 0.5s; text-decoration: none; }
+        .social-links a:hover { background: var(--gold); color: #000; transform: translateY(-8px); }
+        .footer-bottom { text-align: center; margin-top: 100px; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.75rem; color: #444; letter-spacing: 4px; }
+
+
+    </style>
+</head>
+<body>
+
+    <div id="preloader"><div class="loader-logo">VINEGAR FOOD</div></div>
+
+    <nav>
+        <a href="index.html" class="logo-text">
+            VinegarFood
+            <span>JADONS LTD</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="meals.html">Menu</a></li>
+            <li><a href="award.html">Awards</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+         <i class="fas fa-shopping-bag" style="color: var(--gold); font-size: 1.4rem;"></i>
+            <span id="cart-count" style="
+                position: absolute; 
+                top: -8px; 
+                right: -10px;
+                background: white; 
+                color: black;
+                font-size: 0.65rem; 
+                font-weight: 800;
+                width: 18px; 
+                height: 18px;
+                border-radius: 50%; 
+                display: flex; 
+                align-items: center; 
+                justify-content: center;
+                border: 1px solid var(--gold);
+                box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            ">0</span>
+        </a>
+    </nav>
+
+    <header>
+        <h1>Regular Meals</h1>
+        <p style="letter-spacing: 3px; color: #fff; font-size: 0.9rem;">Refining Your Daily Dining Experience</p>
+    </header>
+
+    <div class="container">
+        <div class="menu-grid">
+            <div class="food-card">
+                <span class="badge">Bestseller</span>
+                <div class="image-box"><img src="https://kfoods.com/images1/newrecipeicon/mutton-kunna_16296.jpg" alt="Mutton Kunna"></div>
+                <div class="card-content">
+                    <h3>Mutton Kunna</h3>
+                    <p>Authentic slow-cooked delicacy in a clay pot for unparalleled depth of flavor.</p>
+                    <div class="price-tag">
+                        <span>PKR 2,200</span>
+                        <i class="fas fa-arrow-right" style="font-size: 0.8rem; color: var(--gold);"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <span class="badge">Light</span>
+                <div class="image-box"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Classic Salad"></div>
+                <div class="card-content">
+                    <h3>Organic House Salad</h3>
+                    <p>Hand-picked garden greens tossed in our signature aged vinegar dressing.</p>
+                    <div class="price-tag">
+                        <span>PKR 850</span>
+                        <i class="fas fa-arrow-right" style="font-size: 0.8rem; color: var(--gold);"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <span class="badge">Traditional</span>
+                <div class="image-box"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500" alt="Biryani"></div>
+                <div class="card-content">
+                    <h3>Jadoni Biryani</h3>
+                    <p>Long-grain basmati layered with succulent meat and saffron infusion.</p>
+                    <div class="price-tag">
+                        <span>PKR 1,450</span>
+                        <i class="fas fa-arrow-right" style="font-size: 0.8rem; color: var(--gold);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <a href="meals.html" class="btn-gold">
+                <i class="fas fa-utensils" style="margin-right: 10px;"></i> 
+                Explore Full Menu
+            </a>
+        </div>
+    </div>
+
+     <footer>
+        <div class="footer-grid">
+            <div class="footer-col" data-aos="fade-up">
+                <h3 style="font-family: 'Cinzel'; color: var(--gold); font-size: 1.8rem; margin-bottom: 25px;">VINEGAR FOOD</h3>
+                <p>The pinnacle of fine dining experience. JADONS Ltd is committed to delivering a royal atmosphere across all our global destinations.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                <h4>EXPLORE</h4>
+                <ul>
+                    <li><a href="meals.html">The Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="aboutus.html">Our Heritage</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="snack.html">Snacks</a></li>
+                    <li><a href="catering.html">Catering</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                <h4>NEWSLETTER</h4>
+                <div style="position: relative; margin-top: 20px;">
+                    <input type="email" placeholder="YOUR EMAIL" style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: #fff;">
+                    <button class="book-btn" style="width: 100%; margin-top: 15px;">SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 JADONS LTD. POWERED BY EXCELLENCE.</div>
+    </footer>
+    <script>
+        window.onload = function() {
+            setTimeout(() => {
+                const loader = document.getElementById('preloader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 1000);
+            }, 400);
+        };
+    </script>
+
+</body>
+</html>

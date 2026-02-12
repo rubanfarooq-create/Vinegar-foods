@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Visual Excellence | Vinegar Food</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-dim: #aa8c2c;
+            --dark: #0b0b0b;
+            --dark-gray: #151515;
+            --text: #f4f4f4;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--dark); 
+            color: var(--text); 
+            overflow-x: hidden;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark); display: flex; justify-content: center;
+            align-items: center; z-index: 9999; transition: opacity 1s ease;
+        }
+        .loader-logo { font-family: 'Cinzel', serif; color: var(--gold); font-size: 2rem; border: 2px solid var(--gold); padding: 20px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(11, 11, 11, 0.98);
+            padding: 15px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif; color: var(--gold);
+            font-size: 1.5rem; text-decoration: none; text-transform: uppercase;
+            font-weight: 700; display: flex; flex-direction: column; line-height: 1;
+        }
+        .logo-text span { font-size: 0.6rem; letter-spacing: 3px; color: #fff; margin-top: 5px; font-family: 'Montserrat', sans-serif; }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { 
+            color: #fff; text-decoration: none; font-size: 0.85rem; 
+            text-transform: uppercase; font-weight: 600; letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+
+        .mobile-toggle { display: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .gallery-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1200');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            text-align: center; border-bottom: 2px solid var(--gold);
+        }
+        .gallery-hero h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 8vw, 3.5rem); color: var(--gold); text-transform: uppercase; letter-spacing: 8px; }
+
+        /* --- GALLERY GRID --- */
+        .gallery-container { padding: 80px 8%; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 350px;
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: var(--transition);
+        }
+
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item.tall { grid-row: span 2; }
+
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: var(--transition);
+            filter: brightness(0.7) grayscale(20%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+            filter: brightness(1) grayscale(0%);
+        }
+
+        .overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 30px 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95));
+            opacity: 0; transition: 0.4s;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .gallery-item:hover .overlay { opacity: 1; transform: translateY(0); }
+        .overlay p { color: var(--gold); font-family: 'Cinzel', serif; text-transform: uppercase; font-size: 1rem; letter-spacing: 2px; }
+
+        /* --- BUTTON STYLE --- */
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
+            color: #000;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+            filter: brightness(1.2);
+        }
+
+        .btn-container { text-align: center; margin-top: 60px; }
+
+       /* --- PREMIUM FOOTER STYLES --- */
+footer {
+    background: linear-gradient(to top, #000 0%, #080808 100%);
+    padding: 100px 8% 40px; 
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    color: #fff;
+    margin-top: 50px;
+}
+
+.footer-grid { 
+    display: grid; 
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr; 
+    gap: 60px; 
+}
+
+.footer-col h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.footer-col h4 { 
+    color: var(--gold); 
+    font-family: 'Cinzel', serif; 
+    letter-spacing: 3px; 
+    margin-bottom: 35px; 
+    font-size: 1.1rem;
+    position: relative;
+}
+
+/* Heading ke niche choti gold line */
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 30px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.footer-col p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 0.9rem;
+}
+
+.footer-col ul { 
+    list-style: none; 
+    padding: 0;
+}
+
+.footer-col ul li { 
+    margin-bottom: 15px; 
+}
+
+.footer-col ul li a { 
+    color: #888; 
+    text-decoration: none; 
+    font-size: 0.9rem; 
+    transition: all 0.4s ease; 
+}
+
+.footer-col ul li a:hover { 
+    color: var(--gold); 
+    padding-left: 10px; 
+}
+
+/* Social Icons Style */
+.social-links { 
+    display: flex; 
+    gap: 15px; 
+    margin-top: 30px; 
+}
+
+.social-links a { 
+    width: 40px; 
+    height: 40px; 
+    border: 1px solid rgba(212, 175, 55, 0.3); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    color: var(--gold); 
+    border-radius: 50%; 
+    text-decoration: none; 
+    transition: 0.5s; 
+}
+
+.social-links a:hover { 
+    background: var(--gold); 
+    color: #000; 
+    transform: translateY(-5px); 
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Newsletter Input */
+.footer-col input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+.footer-col input[type="email"]:focus {
+    border-color: var(--gold);
+}
+
+/* Copyright Section */
+.footer-bottom { 
+    text-align: center; 
+    margin-top: 80px; 
+    padding-top: 30px; 
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #555;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    footer {
+        padding: 60px 5% 30px;
+    }
+}
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links {
+                position: fixed; top: 70px; left: -100%; width: 100%; height: 100vh;
+                background: var(--dark); flex-direction: column; align-items: center;
+                padding-top: 50px; transition: 0.5s; z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            .gallery-item.wide { grid-column: span 1; }
+        }
+         .book-btn {
+            padding: 10px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 2px; transition: 0.4s;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+    </style>
+</head>
+<body>
+
+    <div id="preloader"><div class="loader-logo">VINEGAR FOOD</div></div>
+
+    <nav>
+        <a href="index.html" class="logo-text">
+            VinegarFood
+            <span>JADONS LTD</span>
+        </a>
+        
+        <ul class="nav-links" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">Our Story</a></li>
+            <li><a href="meals.html">Menu</a></li>
+            <li><a href="award.html">Awards</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="mobile-toggle" onclick="toggleNavbar()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="gallery-hero">
+        <h1>Visual Excellence</h1>
+        <div style="width: 80px; height: 2px; background: var(--gold); margin-top: 20px;"></div>
+    </header>
+
+    
+
+    <div class="gallery-container">
+        <div class="gallery-grid">
+            
+            <div class="gallery-item wide">
+                <img src="https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?q=80&w=1189&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Dining Hall">
+                <div class="overlay"><p>Grand Dining Hall</p></div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600" alt="Chef">
+                <div class="overlay"><p>Culinary Mastery</p></div>
+            </div>
+
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Dish">
+                <div class="overlay"><p>Signature Appetizers</p></div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600" alt="Drink">
+                <div class="overlay"><p>Premium Mocktails</p></div>
+            </div>
+
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Ambience">
+                <div class="overlay"><p>Evening Ambience</p></div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600" alt="Dessert">
+                <div class="overlay"><p>Royal Desserts</p></div>
+            </div>
+
+        </div>
+
+        <div class="btn-container">
+            <a href="meals.html" class="btn-gold">
+                <i class="fas fa-utensils" style="margin-right: 10px;"></i> 
+                Return to Grand Menu
+            </a>
+        </div>
+    </div>
+
+     <footer>
+        <div class="footer-grid">
+            <div class="footer-col" data-aos="fade-up">
+                <h3 style="font-family: 'Cinzel'; color: var(--gold); font-size: 1.8rem; margin-bottom: 25px;">VINEGAR FOOD</h3>
+                <p>The pinnacle of fine dining experience. JADONS Ltd is committed to delivering a royal atmosphere across all our global destinations.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                <h4>EXPLORE</h4>
+                <ul>
+                    <li><a href="meals.html">The Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="aboutus.html">Our Heritage</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="contact.html">Snacks</a></li>
+                    <li><a href="catering.html">Catering</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                <h4>NEWSLETTER</h4>
+                <div style="position: relative; margin-top: 20px;">
+                    <input type="email" placeholder="YOUR EMAIL" style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: #fff;">
+                    <button class="book-btn" style="width: 100%; margin-top: 15px;">SUBSCRIBE</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 JADONS LTD. POWERED BY EXCELLENCE.</div>
+    </footer>
+    <script>
+        // Navbar Toggle Function
+        function toggleNavbar() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Preloader Logic
+        window.onload = function() {
+            setTimeout(() => {
+                const loader = document.getElementById('preloader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 1000);
+            }, 500);
+        };
+    </script>
+
+</body>
+</html>

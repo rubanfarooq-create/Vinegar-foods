@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Atelier | Vinegar Food Reservation</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --gold: #C5A059;
+            --deep-black: #0F0F0F;
+            --soft-white: #F4F1EA;
+            --accent-dark: #1A1A1A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--deep-black); 
+            color: var(--soft-white);
+            letter-spacing: 1px;
+            overflow-x: hidden;
+        }
+
+        /* --- AMBIENT LIGHTING --- */
+        .ambient-light {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(197, 160, 89, 0.03) 0%, transparent 70%);
+            pointer-events: none; z-index: 1;
+        }
+
+        .concierge-wrapper {
+            max-width: 1400px; margin: 0 auto; padding: 80px 40px;
+            display: grid; grid-template-columns: 450px 1fr; gap: 100px;
+            position: relative; z-index: 2;
+        }
+
+        /* --- LEFT PANEL --- */
+        .concierge-panel {
+            padding: 60px 40px; border-left: 1px solid rgba(197, 160, 89, 0.2);
+            position: sticky; top: 80px; height: fit-content;
+        }
+
+        .brand-header { margin-bottom: 50px; }
+        .brand-header h1 { font-family: 'Cinzel', serif; font-size: 2.8rem; color: var(--gold); letter-spacing: 8px; font-weight: 400; }
+        .brand-header p { font-size: 0.65rem; text-transform: uppercase; color: #666; letter-spacing: 5px; margin-top: 10px; }
+
+        .input-field { margin-bottom: 35px; }
+        .input-field label { font-size: 0.6rem; text-transform: uppercase; color: var(--gold); letter-spacing: 3px; display: block; margin-bottom: 15px; }
+        
+        /* Time Slots Styling */
+        .time-slots { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .time-node {
+            padding: 8px 15px; border: 1px solid #333; font-size: 0.7rem;
+            color: #888; cursor: pointer; transition: 0.4s; font-family: 'Cinzel';
+        }
+        .time-node:hover, .time-node.active { border-color: var(--gold); color: var(--gold); background: rgba(197, 160, 89, 0.05); }
+
+        .input-field input, .input-field select {
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid #333;
+            padding: 10px 0; color: white; font-family: 'Montserrat'; font-weight: 300; outline: none; transition: 0.4s;
+        }
+        .input-field input:focus { border-bottom-color: var(--gold); }
+
+        .btn-reserve {
+            width: 100%; padding: 20px; background: transparent; border: 1px solid var(--gold);
+            color: var(--gold); font-family: 'Cinzel'; font-size: 0.9rem; letter-spacing: 4px;
+            cursor: pointer; transition: 0.5s;
+        }
+        .btn-reserve:hover { background: var(--gold); color: black; box-shadow: 0 10px 30px rgba(197, 160, 89, 0.2); }
+
+        /* --- RIGHT MAP --- */
+        .atelier-map { background: var(--accent-dark); padding: 80px; box-shadow: 0 50px 100px rgba(0,0,0,0.5); }
+        .hall-name { font-family: 'Cinzel'; font-size: 0.7rem; color: #444; letter-spacing: 12px; text-align: center; margin-bottom: 80px; }
+        .seating-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 100px 60px; }
+
+        .seating-unit { position: relative; width: 100px; height: 100px; margin: 0 auto; cursor: pointer; transition: 0.6s; }
+        .table-surface { position: absolute; inset: 15px; background: #222; border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 50%; z-index: 5; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: var(--gold); font-family: 'Cinzel'; }
+        
+        .chair-acc { position: absolute; width: 20px; height: 8px; background: #111; border: 1px solid rgba(197, 160, 89, 0.2); border-radius: 2px; }
+        .top-c { top: 0; left: 50%; transform: translateX(-50%); }
+        .bot-c { bottom: 0; left: 50%; transform: translateX(-50%); }
+        .lft-c { left: 0; top: 50%; transform: translateY(-50%) rotate(90deg); }
+        .rgt-c { right: 0; top: 50%; transform: translateY(-50%) rotate(90deg); }
+
+        .available:hover .chair-acc { background: var(--gold); }
+        .occupied { opacity: 0.15; cursor: not-allowed; }
+        .selected .table-surface { background: var(--gold); color: black; }
+        .selected .chair-acc { background: var(--gold); }
+
+        /* --- CUSTOM SWEETALERT STYLING --- */
+        .gold-popup { border: 1px solid var(--gold) !important; border-radius: 0 !important; }
+        .gold-title { font-family: 'Cinzel', serif !important; color: var(--gold) !important; letter-spacing: 2px; }
+        .gold-content { font-family: 'Montserrat', sans-serif !important; color: var(--soft-white) !important; font-weight: 300; }
+        .gold-confirm-btn { background-color: var(--gold) !important; color: black !important; font-family: 'Cinzel', serif !important; border-radius: 0 !important; padding: 10px 30px !important; font-weight: bold !important; margin: 10px !important; }
+        .gold-cancel-btn { background-color: transparent !important; color: var(--gold) !important; border: 1px solid var(--gold) !important; font-family: 'Cinzel', serif !important; border-radius: 0 !important; padding: 10px 30px !important; margin: 10px !important; }
+
+        @media (max-width: 1100px) { .concierge-wrapper { grid-template-columns: 1fr; } .atelier-map { padding: 40px; } }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light"></div>
+
+    <div class="concierge-wrapper">
+        <aside class="concierge-panel">
+            <div class="brand-header">
+                <h1>Vinegar</h1>
+                <p>Private Atelier Reservation</p>
+            </div>
+
+            <div class="input-field">
+                <label>Honored Guest</label>
+                <input type="text" id="guestName" placeholder="Enter Full Name">
+            </div>
+
+            <div class="input-field">
+                <label>Arrival Hour</label>
+                <div class="time-slots" id="timeGrid">
+                    <div class="time-node" onclick="selectTime(this)">19:00</div>
+                    <div class="time-node" onclick="selectTime(this)">20:00</div>
+                    <div class="time-node" onclick="selectTime(this)">21:00</div>
+                    <div class="time-node" onclick="selectTime(this)">22:00</div>
+                    <div class="time-node" onclick="selectTime(this)">23:00</div>
+                </div>
+            </div>
+
+            <div class="input-field">
+                <label>Party Size</label>
+                <select id="guestSize">
+                    <option>02 Guests</option>
+                    <option>04 Guests</option>
+                    <option>The Royal Lounge (06+)</option>
+                </select>
+            </div>
+
+            <div class="input-field">
+                <label>Assigned Suite</label>
+                <input type="text" id="suiteRef" readonly placeholder="Select on the map">
+            </div>
+
+            <button class="btn-reserve" onclick="completeBooking()">Confirm Reservation</button>
+        </aside>
+
+        <main class="atelier-map">
+            <div class="hall-name">THE GRAND ATELIER</div>
+            <div class="seating-grid" id="grid"></div>
+        </main>
+    </div>
+
+    <script>
+        const grid = document.getElementById('grid');
+        const suiteInput = document.getElementById('suiteRef');
+        let activeNode = null;
+        let selectedTime = null;
+
+        // Time Selection Logic
+        function selectTime(el) {
+            document.querySelectorAll('.time-node').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+            selectedTime = el.innerText;
+        }
+
+        // Generate 9 Tables with Random Availability
+        const nodes = Array.from({ length: 9 }, (_, i) => ({
+            id: i + 1,
+            state: Math.random() > 0.4 ? 'available' : 'occupied'
+        }));
+
+        function render() {
+            grid.innerHTML = '';
+            nodes.forEach(node => {
+                const unit = document.createElement('div');
+                unit.className = `seating-unit ${node.state}`;
+                unit.id = `node-${node.id}`;
+                unit.innerHTML = `
+                    <div class="chair-acc top-c"></div><div class="chair-acc bot-c"></div>
+                    <div class="chair-acc lft-c"></div><div class="chair-acc rgt-c"></div>
+                    <div class="table-surface">V-${node.id}</div>
+                `;
+                if(node.state === 'available') unit.onclick = () => {
+                    document.querySelectorAll('.seating-unit').forEach(u => u.classList.remove('selected'));
+                    unit.classList.add('selected');
+                    activeNode = node.id;
+                    suiteInput.value = `Suite V-${node.id}`;
+                };
+                grid.appendChild(unit);
+            });
+        }
+
+        function completeBooking() {
+            const name = document.getElementById('guestName').value;
+            
+            // Validation
+            if(!name || !activeNode || !selectedTime) {
+                Swal.fire({ 
+                    title: 'ATTENTION', 
+                    text: 'Please provide guest name, arrival time, and select a suite.', 
+                    background: '#0F0F0F', 
+                    color: '#C5A059',
+                    customClass: { 
+                        popup: 'gold-popup', 
+                        title: 'gold-title', 
+                        confirmButton: 'gold-confirm-btn' 
+                    }
+                });
+                return;
+            }
+
+            // Phase 1: Confirmation Popup
+            Swal.fire({
+                title: 'CONFIRM RESERVATION',
+                html: `<div style="text-align: center; line-height: 2;">
+                        HONORED GUEST: <span style="color:white">${name}</span><br>
+                        ARRIVAL TIME: <span style="color:white">${selectedTime} HRS</span><br>
+                        ASSIGNED SUITE: <span style="color:white">V-${activeNode}</span>
+                       </div>`,
+                showCancelButton: true,
+                confirmButtonText: 'CONFIRM',
+                cancelButtonText: 'CANCEL',
+                background: '#0F0F0F',
+                reverseButtons: true,
+                buttonsStyling: false,
+                customClass: {
+                    popup: 'gold-popup',
+                    title: 'gold-title',
+                    htmlContainer: 'gold-content',
+                    confirmButton: 'gold-confirm-btn',
+                    cancelButton: 'gold-cancel-btn'
+                }
+            }).then(r => {
+                if(r.isConfirmed) {
+                    // Phase 2: Success Popup with Redirect
+                    Swal.fire({ 
+                        title: 'SECURED', 
+                        text: 'Your royal table has been reserved.', 
+                        icon: 'success', 
+                        background: '#0F0F0F', 
+                        color: '#C5A059',
+                        iconColor: '#C5A059',
+                        confirmButtonText: 'BACK TO HOME',
+                        customClass: { 
+                            popup: 'gold-popup', 
+                            title: 'gold-title', 
+                            confirmButton: 'gold-confirm-btn' 
+                        }
+                    }).then(() => {
+                        // Home page redirection
+                        window.location.href = 'index.html';
+                    });
+
+                    // Update local state
+                    nodes[activeNode-1].state = 'occupied';
+                    activeNode = null;
+                    document.getElementById('suiteRef').value = '';
+                    render();
+                }
+            });
+        }
+
+        render();
+    </script>
+</body>
+</html>

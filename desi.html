@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinegar Food | Authentic Pakistani Cuisine | JADONS Ltd</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #0b0b0b;
+            --dark-glass: rgba(11, 11, 11, 0.9);
+            --text: #f4f4f4;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--dark); color: var(--text); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Cinzel', serif; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 5000;
+            padding: 25px 6%; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition);
+        }
+        nav.scrolled { background: var(--dark-glass); backdrop-filter: blur(20px); border-bottom: 1px solid var(--gold); padding: 15px 6%; }
+
+        .logo-text { font-family: 'Cinzel'; font-size: 1.8rem; color: var(--gold); text-decoration: none; font-weight: 900; }
+        .nav-links { list-style: none; display: flex; gap: 30px; margin: 0; }
+        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .book-btn { 
+            padding: 10px 25px; border: 1px solid var(--gold); color: var(--gold); 
+            text-decoration: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; 
+            transition: 0.4s; background: transparent; cursor: pointer;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+
+        .cart-icon-wrapper { position: relative; text-decoration: none; margin-right: 25px; display: inline-block; }
+
+        /* --- HERO --- */
+        .hero { 
+            height: 60vh; 
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=1500') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); color: var(--gold); }
+
+        /* --- DESI CARDS --- */
+        .section-padding { padding: 100px 6% 40px; }
+        .section-title { text-align: center; margin-bottom: 100px; }
+        .section-title h2 { font-size: 3rem; color: var(--gold); }
+
+        .desi-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+            margin-bottom: 100px;
+            position: relative;
+        }
+        .desi-card:hover { transform: translateY(-15px); border-color: var(--gold); box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
+
+        .img-box { width: 200px; height: 200px; margin: -95px auto 20px; transition: 0.6s; }
+        .img-box img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            border-radius: 50%; border: 4px solid var(--gold);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .desi-card h3 { color: var(--gold); font-size: 1.4rem; margin-bottom: 10px; }
+        .price { display: block; font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 20px; font-family: 'Cinzel'; }
+
+        /* --- POPUP STYLES --- */
+        .gold-popup {
+            background: #0b0b0b !important;
+            border: 1px solid var(--gold) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2) !important;
+        }
+        .gold-title { color: var(--gold) !important; font-family: 'Cinzel', serif; font-size: 1.5rem !important; }
+        .gold-content { color: #aaa !important; font-family: 'Montserrat', sans-serif; font-size: 0.9rem !important; }
+        .gold-confirm-btn {
+            background: var(--gold) !important;
+            color: black !important;
+            font-weight: 700 !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px !important;
+            padding: 10px 25px !important;
+            margin: 10px !important;
+            border: none !important;
+            cursor: pointer;
+        }
+        .gold-cancel-btn {
+            background: transparent !important;
+            color: var(--gold) !important;
+            border: 1px solid var(--gold) !important;
+            border-radius: 50px !important;
+            padding: 10px 25px !important;
+            margin: 10px !important;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+       /* --- FOOTER (Added CSS) --- */
+        footer { background: #050505; padding: 80px 8% 40px; border-top: 1px solid var(--gold); color: white; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: left; }
+        .footer-col h4 { color: var(--gold); font-family: 'Cinzel'; margin-bottom: 20px; letter-spacing: 2px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #888; text-decoration: none; font-size: 0.85rem; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--gold); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { color: var(--gold); font-size: 1.2rem; transition: 0.3s; }
+        .social-links a:hover { transform: translateY(-5px); color: #fff; }
+        .footer-bottom { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #222; color: #555; font-size: 0.8rem; }
+        
+        .book-btn {
+            padding: 10px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 2px; transition: 0.4s; border-radius: 50px;
+        }
+        .book-btn:hover { background: var(--gold); color: #000; }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo-text">VINEGAR FOOD</a>
+        <ul class="nav-links d-none d-lg-flex">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#special">Specialties</a></li>
+            <li><a href="#karahi">Karahi Bar</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+            <a href="add to cart.html" class="cart-icon-wrapper">
+                <i class="fas fa-shopping-bag" style="color: var(--gold); font-size: 1.4rem;"></i>
+                <span id="cart-count" style="
+                    position: absolute; top: -8px; right: -10px;
+                    background: white; color: black; font-size: 0.65rem; 
+                    font-weight: 800; width: 18px; height: 18px;
+                    border-radius: 50%; display: flex; align-items: center; 
+                    justify-content: center; border: 1px solid var(--gold);
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.5);">0</span>
+            </a>
+            <a href="booking.html" class="book-btn">BOOK TABLE</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div data-aos="zoom-out">
+            <p style="color: var(--gold); letter-spacing: 5px; text-transform: uppercase;">Authentic Pakistani Taste</p>
+            <h1>The Desi Kitchen</h1>
+        </div>
+    </header>
+
+    <section class="section-padding" id="karahi">
+        <div class="section-title">
+            <h2 data-aos="fade-down">Signature Karahi</h2>
+            <p style="color: #666; letter-spacing: 3px;">Cooked in traditional Iron Wok</p>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRpMml61n71pU_kTJTHZ3ZB1eYYrgp5kNBAam-NeSrfOW830QJJt_lWzNmHLEgQ" alt="White Karahi"></div>
+                        <h3>White Karahi</h3>
+                        <p>Creamy chicken delight with white pepper and yogurt base.</p>
+                        <span class="price">Rs. 1,800</span>
+                        <button class="book-btn w-100" onclick="addToTray('White Karahi', 1800, 'Creamy Chicken')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&h=300&fit=crop" alt="Mutton Karahi"></div>
+                        <h3>Mutton Karahi</h3>
+                        <p>Tender mutton slow-cooked with tomatoes and green chillies.</p>
+                        <span class="price">Rs. 2,600</span>
+                        <button class="book-btn w-100" onclick="addToTray('Mutton Karahi', 2600, 'Tender Mutton')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQRiVOzYO5itOQWbRJB_4OW6ER1Ep3IfnUpLe-p8Q5-PHKrPDupHc2EBvVuPCQj" alt="Shinwari"></div>
+                        <h3>Shinwari Karahi</h3>
+                        <p>Authentic KPK style with minimal spices and animal fat.</p>
+                        <span class="price">Rs. 2,400</span>
+                        <button class="book-btn w-100" onclick="addToTray('Shinwari Karahi', 2400, 'KPK Style')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQXu9UcOGe3HSDWJ3ZKD3iom5nTD5hRWyYIdwwugvXp4mgsG6tR-E0gVJ-GBd3c" alt="Achari"></div>
+                        <h3>Achari Chicken</h3>
+                        <p>Spicy chicken with a tangy touch of mixed pickles.</p>
+                        <span class="price">Rs. 1,650</span>
+                        <button class="book-btn w-100" onclick="addToTray('Achari Chicken', 1650, 'Spicy Tangy')">ORDER NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsiOJTKqRvOYNx4V5NoV_EXvmzjWHHNSX1HXZ1PQdBWeJJOrpP2gUbwgCSHPj_" alt="Beef Karahi"></div>
+                        <h3>Beef Karahi</h3>
+                        <p>Chunks of beef cooked with ginger and fresh coriander.</p>
+                        <span class="price">Rs. 2,100</span>
+                        <button class="book-btn w-100" onclick="addToTray('Beef Karahi', 2100, 'Ginger & Beef')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTRiIk2_Rf-QF5drUsLfobNj2oaQ2UX5TQHdc9GUohX1iX06bsIORAV5JEb4rPO" alt="Butter"></div>
+                        <h3>Butter Karahi</h3>
+                        <p>Chicken cooked in pure desi ghee and premium butter.</p>
+                        <span class="price">Rs. 2,200</span>
+                        <button class="book-btn w-100" onclick="addToTray('Butter Karahi', 2200, 'Desi Ghee & Butter')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRF1JH8nzXgMu1OfaruvkpIfW5xbCw8DXm0vcB2g-qIYUplVaVq2ySGmzqTp5sQ" alt="Balochi"></div>
+                        <h3>Balochi Sajji</h3>
+                        <p>Traditional rice-stuffed whole chicken with masala.</p>
+                        <span class="price">Rs. 1,900</span>
+                        <button class="book-btn w-100" onclick="addToTray('Balochi Sajji', 1900, 'Traditional Stuffed')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSNUkQLUTckwkY06wyLaA4rr9Slnn7VFnBa1YUE5s1pRPY1TjqbFzUo_CI8dju0" alt="Ginger"></div>
+                        <h3>Chicken Ginger</h3>
+                        <p>Julienne cut ginger tossed with boneless chicken.</p>
+                        <span class="price">Rs. 1,750</span>
+                        <button class="book-btn w-100" onclick="addToTray('Chicken Ginger', 1750, 'Boneless Ginger')">ORDER NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="special" style="background: rgba(212, 175, 55, 0.02);">
+        <div class="section-title">
+            <h2 data-aos="fade-down">Traditional Specialties</h2>
+            <p style="color: #666; letter-spacing: 3px;">The Heart of Pakistani Culture</p>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRMVevPgd68vxWxlzmHVAHd6Y8rkWc5RtEIC2UeWUbjsUXSBlqhNu7E2EBCcuh5" alt="Nihari"></div>
+                        <h3>Special Nihari</h3>
+                        <p>Overnight cooked beef shank with thick spicy gravy.</p>
+                        <span class="price">Rs. 1,550</span>
+                        <button class="book-btn w-100" onclick="addToTray('Special Nihari', 1550, 'Beef Shank Gravy')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=300&h=300&fit=crop" alt="Pulao"></div>
+                        <h3>Beef Yakhni Pulao</h3>
+                        <p>Fragrant Basmati rice cooked in pure beef stock.</p>
+                        <span class="price">Rs. 1,200</span>
+                        <button class="book-btn w-100" onclick="addToTray('Beef Pulao', 1200, 'Beef Yakhni')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRDdBTXMKGlYvhYeNH3yu2TTnu0gRElF76oeSryEtISygNMEj397C-p8c9R8l6E" alt="Haleem"></div>
+                        <h3>Shahi Haleem</h3>
+                        <p>Grounded lentils and shredded beef slow-simmered.</p>
+                        <span class="price">Rs. 950</span>
+                        <button class="book-btn w-100" onclick="addToTray('Shahi Haleem', 950, 'Shredded Beef & Lentils')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ6-cmTPG4ycXWNwXoDRjzRikZOyFrAdf9Hs96E_AW8NEb1rdKJVHYV2zxw8gXc" alt="Paye"></div>
+                        <h3>Mutton Paye</h3>
+                        <p>Traditional breakfast delight cooked with spices.</p>
+                        <span class="price">Rs. 1,850</span>
+                        <button class="book-btn w-100" onclick="addToTray('Mutton Paye', 1850, 'Mutton Trotters')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTWzsUGSRQd-O1CNXg58Jho4a-NMz8legj7TQSbX2aSoG63fgbtXtpKXWzULnnU" alt="Kabab"></div>
+                        <h3>Chapli Kabab</h3>
+                        <p>Peshawari style minced beef kababs with tomato.</p>
+                        <span class="price">Rs. 1,100</span>
+                        <button class="book-btn w-100" onclick="addToTray('Chapli Kabab', 1100, 'Peshawari Style')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTWqX11-k-DTTguQBXn8_j3IJ1hIUQBVskUn478rD4y_CXDk54uHHKY29olxDq4" alt="Daal"></div>
+                        <h3>Daal Mash</h3>
+                        <p>Dhaba style fry daal with extra butter tadka.</p>
+                        <span class="price">Rs. 850</span>
+                        <button class="book-btn w-100" onclick="addToTray('Daal Mash', 850, 'Butter Tadka')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSvtiVQT85umlfnJk5SaKgT-ucaLK4HroAxO3upk0nsl_3J22lsq_tdY5HAfZMM" alt="Biryani"></div>
+                        <h3>Hyderabadi Biryani</h3>
+                        <p>Spicy chicken with aromatic long grain rice.</p>
+                        <span class="price">Rs. 1,350</span>
+                        <button class="book-btn w-100" onclick="addToTray('Biryani', 1350, 'Spicy Chicken Rice')">ORDER NOW</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="desi-card">
+                        <div class="img-box"><img src="https://kfoods.com/images1/newrecipeicon/mutton-kunna_16296.jpg" alt="Kunna"></div>
+                        <h3>Chinioti Kunna</h3>
+                        <p>Deep pot mutton with rich flour-thickened gravy.</p>
+                        <span class="price">Rs. 2,300</span>
+                        <button class="book-btn w-100" onclick="addToTray('Mutton Kunna', 2300, 'Chinioti Pot Mutton')">ORDER NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3 style="font-family: 'Cinzel'; color: var(--gold); font-size: 1.5rem; margin-bottom: 20px;">VINEGAR FOOD</h3>
+            <p style="font-size: 0.85rem; color: #666;">The pinnacle of fine dining experience. JADONS Ltd is committed to delivering excellence.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>EXPLORE</h4>
+            <ul>
+                <li><a href="meals.html">The Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="aboutus.html">Our Heritage</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>SERVICES</h4>
+            <ul>
+                <li><a href="snack.html">Snacks</a></li>
+                <li><a href="catering.html">Catering</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>NEWSLETTER</h4>
+            <input type="email" placeholder="YOUR EMAIL" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: #fff; margin-bottom: 10px; border-radius: 5px;">
+            <button class="book-btn" style="width: 100%;">SUBSCRIBE</button>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 JADONS LTD. POWERED BY EXCELLENCE.</div>
+</footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        $(window).scroll(function() {
+            if ($(window).scrollTop() > 50) {
+                $('#navbar').addClass('scrolled');
+            } else {
+                $('#navbar').removeClass('scrolled');
+            }
+        });
+
+        $(document).ready(function() {
+            updateCartCount();
+        });
+
+        // SINGLE ADD TO TRAY FUNCTION (FIXED)
+        function addToTray(name, price, desc) {
+            let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+            let existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ id: Date.now(), name: name, price: price, desc: desc, qty: 1 });
+            }
+
+            localStorage.setItem('vinegarCart', JSON.stringify(cart));
+            updateCartCount();
+
+            // SWEETALERT POPUP
+            Swal.fire({
+                title: 'Item Added!',
+                text: name + ' has been added to your tray.',
+                icon: 'success',
+                iconColor: '#D4AF37',
+                showCancelButton: true,
+                confirmButtonText: 'View Tray',
+                cancelButtonText: 'Add More',
+                customClass: {
+                    popup: 'gold-popup',
+                    title: 'gold-title',
+                    htmlContainer: 'gold-content',
+                    confirmButton: 'gold-confirm-btn',
+                    cancelButton: 'gold-cancel-btn'
+                },
+                buttonsStyling: false,
+                background: '#0b0b0b'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = 'add to cart.html';
+                }
+            });
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+            let total = cart.reduce((sum, item) => sum + item.qty, 0);
+            $('#cart-count').text(total);
+        }
+    </script>
+</body>
+</html>
